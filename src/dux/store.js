@@ -4,9 +4,7 @@ import rootReducer from './rootReducer'
 
 let store
 
-const initialState = {
-  user: { name: null, email: null }
-}
+const initialState = {}
 
 function initStore (preloadedState = initialState) {
   return configureStore({
