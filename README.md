@@ -2,11 +2,22 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
-First, run the development server:
+### Environment  variables
+
+```
+# Auth0 settings
+AUTH0_CLIENT_ID=
+AUTH0_CLIENT_SECRET=
+AUTH0_REDIRECT_URI=
+AUTH0_POST_LOGOUT_URI=
+# You can generate a cookie secret value with the following command:
+# node -e "console.log(crypto.randomBytes(32).toString('hex'))"
+COOKIE_SECRET=
+```
+
+### Run the development server:
 
 ```bash
-npm run dev
-# or
 yarn dev
 ```
 
@@ -28,8 +39,3 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/import?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-
-
-```bash
-node -e "console.log(crypto.randomBytes(32).toString('hex'))"
-```
