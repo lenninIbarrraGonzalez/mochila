@@ -1,8 +1,11 @@
 import React from 'react'
-import PropTypes from 'prop-types'
 import Link from 'next/link'
+import { useSelector } from 'react-redux'
+import { getCurrentUser } from 'dux/userSlice'
 
-const Header = ({ user }) => {
+const Header = () => {
+  const user = useSelector(getCurrentUser)
+
   return (
     <header>
       <nav>
@@ -12,33 +15,29 @@ const Header = ({ user }) => {
               <a>Inicio</a>
             </Link>
           </li>
-          {user
+          {user.isAuthenticated
             ? (
               <>
                 <li>
-                  <Link href='/profile'>
-                    <a>Perfíl</a>
-                  </Link>
+                  <Link href='/organizations'> Organizaciones</Link>
+                </li>
+                <li>
+                  <Link href='/profile'>{`Perfíl (${user.name})`}</Link>
                 </li>
                 <li>
                   <a href='/api/logout'>Salir</a>
                 </li>
-              </>)
+              </>
+              )
             : (
               <li>
-                <Link href='/api/login'>
-                  <a>Ingresar</a>
-                </Link>
+                <Link href='/api/login'>Ingresar</Link>
               </li>
               )}
         </ul>
       </nav>
     </header>
   )
-}
-
-Header.propTypes = {
-  user: PropTypes.object
 }
 
 export default Header

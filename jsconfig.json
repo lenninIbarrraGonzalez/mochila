@@ -1,9 +1,16 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
+    "jsx": "react",
+    "baseUrl": "./src",
     "paths": {
-      "@/components/*": [
-        "components/*"
+      "@components/*": [
+        "./components/*"
+      ],
+      "@lib/*": [
+        "./lib/*"
+      ],
+      "@dux/*": [
+        "./dux/*"
       ]
     }
   }

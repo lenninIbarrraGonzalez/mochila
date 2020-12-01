@@ -3,10 +3,12 @@ import PropTypes from 'prop-types'
 import Head from 'next/head'
 import Header from './Header'
 
-const Layout = ({ user, children }) => (
+const DEFAULT_TITLE = 'Mochila Proyectos'
+
+const Layout = ({ pageTitle, user, children }) => (
   <>
     <Head>
-      <title>Mochila Proyectos</title>
+      <title>{pageTitle || DEFAULT_TITLE}</title>
     </Head>
     <Header user={user} />
     <main>
@@ -16,6 +18,7 @@ const Layout = ({ user, children }) => (
 )
 
 Layout.propTypes = {
+  pageTitle: PropTypes.string,
   children: PropTypes.node,
   user: PropTypes.object
 }

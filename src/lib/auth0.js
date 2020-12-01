@@ -1,15 +1,14 @@
 import { initAuth0 } from '@auth0/nextjs-auth0'
-
-const {
+import {
   AUTH0_DOMAIN,
   AUTH0_CLIENT_ID,
   AUTH0_CLIENT_SECRET,
   AUTH0_REDIRECT_URI,
   AUTH0_POST_LOGOUT_URI,
   COOKIE_SECRET
-} = process.env
+} from './config'
 
-const AUTH0_SCOPE = 'openid profile'
+const AUTH0_SCOPE = 'openid profile email'
 
 export const auth0 = initAuth0({
   domain: AUTH0_DOMAIN,
@@ -29,7 +28,7 @@ export const auth0 = initAuth0({
   }
 })
 
-export async function getSession (req) {
+export function getSession (req) {
   return auth0.getSession(req)
 }
 
