@@ -13,8 +13,11 @@ async function handleGet (req, res) {
 
 async function handlePost (req, res) {
   const { query: { id }, body } = req
-  await updateOrganization(id, body)
+  const attributes = JSON.parse(body)
+  await updateOrganization(id, attributes)
   const organization = await fetchOrganization(id)
+
+  console.log(organization)
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(organization)
@@ -29,20 +32,18 @@ async function handleDelete (req, res) {
   res.status(200).json({ success })
 }
 
+// TODO: Add authorization using Auth0
 export default async function organizationsHandler (req, res) {
   const { method } = req
 
   switch (method) {
     case 'GET':
-      handleGet(req, res)
-      break
+      return handleGet(req, res)
     case 'POST':
-      handlePost(req, res)
-      break
+      return handlePost(req, res)
     case 'DELETE':
-      handleDelete(req, res)
-      break
+      return handleDelete(req, res)
     default:
-      handleDefault(req, res, ALLOWED_METHODS)
+      return handleDefault(req, res, ALLOWED_METHODS)
   }
 }

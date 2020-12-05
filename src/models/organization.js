@@ -1,40 +1,43 @@
-import { connectToDatabase } from '@lib/mongodb'
+import { ObjectId } from 'mongodb'
+import { connectToDatabase } from 'lib/mongodb'
+
+const COLLECTION_NAME = 'organizations'
+
+async function getCollection () {
+  const { db } = await connectToDatabase()
+  return db.collection(COLLECTION_NAME)
+}
 
 export async function fetchOrganizations () {
-  const { db } = await connectToDatabase()
-  const collection = db.collection('organizations')
+  const collection = await getCollection()
 
   return collection.find({}).limit(1000).toArray()
 }
 
 export async function createOrganization ({ name }) {
-  const { db } = await connectToDatabase()
-  const collection = db.collection('organizations')
+  const collection = await getCollection()
   const document = { name }
 
   return await collection.insertOne(document)
 }
 
 export async function fetchOrganization (id) {
-  const { db } = await connectToDatabase()
-  const collection = db.collection('organizations')
+  const collection = await getCollection()
 
-  return collection.findOne({ _id: id })
+  return collection.findOne({ _id: ObjectId(id) })
 }
 
 export async function updateOrganization (id, attributes) {
-  const { db } = await connectToDatabase()
-  const collection = db.collection('organizations')
-  const filter = { _id: id }
+  const collection = await getCollection()
+  const filter = { _id: ObjectId(id) }
   const updateDocument = { $set: { ...attributes } }
 
   return await collection.updateOne(filter, updateDocument)
 }
 
 export async function deleteOrganization (id) {
-  const { db } = await connectToDatabase()
-  const collection = db.collection('organizations')
-  const filter = { _id: id }
+  const collection = await getCollection()
+  const filter = { _id: ObjectId(id) }
 
   return await collection.deleteOne(filter)
 }
