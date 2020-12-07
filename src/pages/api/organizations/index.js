@@ -1,10 +1,10 @@
 import { handleDefault } from 'lib/apiUtils'
-import { createOrganization, fetchOrganizations, fetchOrganization } from 'models/organization'
+import organizationModel from 'models/organization'
 
 const ALLOWED_METHODS = ['GET', 'POST']
 
 async function handleGet (req, res) {
-  const organizations = await fetchOrganizations()
+  const organizations = await organizationModel.findAll()
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(organizations)
@@ -13,8 +13,8 @@ async function handleGet (req, res) {
 async function handlePost (req, res) {
   const { body } = req
   const attributes = JSON.parse(body)
-  const { insertedId: id } = await createOrganization(attributes)
-  const organization = await fetchOrganization(id)
+  const { insertedId: id } = await organizationModel.create(attributes)
+  const organization = await organizationModel.get(id)
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(organization)

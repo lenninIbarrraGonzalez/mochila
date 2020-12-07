@@ -1,11 +1,11 @@
 import { handleDefault } from 'lib/apiUtils'
-import { deleteOrganization, fetchOrganization, updateOrganization } from 'models/organization'
+import organizationModel from 'models/organization'
 
 const ALLOWED_METHODS = ['GET', 'POST', 'DELETE']
 
 async function handleGet (req, res) {
   const { query: { id } } = req
-  const organization = await fetchOrganization(id)
+  const organization = await organizationModel.get(id)
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(organization)
@@ -14,10 +14,8 @@ async function handleGet (req, res) {
 async function handlePost (req, res) {
   const { query: { id }, body } = req
   const attributes = JSON.parse(body)
-  await updateOrganization(id, attributes)
-  const organization = await fetchOrganization(id)
-
-  console.log(organization)
+  await organizationModel.update(id, attributes)
+  const organization = await organizationModel.get(id)
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(organization)
@@ -25,7 +23,7 @@ async function handlePost (req, res) {
 
 async function handleDelete (req, res) {
   const { query: { id } } = req
-  const result = await deleteOrganization(id)
+  const result = await organizationModel.remove(id)
   const success = result.deletedCount === 1
 
   // TODO: Send the right status code according the operation result

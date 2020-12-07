@@ -8,26 +8,26 @@ async function getCollection () {
   return db.collection(COLLECTION_NAME)
 }
 
-export async function fetchOrganizations () {
+export async function findAll () {
   const collection = await getCollection()
 
   return collection.find({}).limit(1000).toArray()
 }
 
-export async function createOrganization ({ name }) {
+export async function create ({ name }) {
   const collection = await getCollection()
   const document = { name }
 
   return await collection.insertOne(document)
 }
 
-export async function fetchOrganization (id) {
+export async function get (id) {
   const collection = await getCollection()
 
   return collection.findOne({ _id: ObjectId(id) })
 }
 
-export async function updateOrganization (id, attributes) {
+export async function update (id, attributes) {
   const collection = await getCollection()
   const filter = { _id: ObjectId(id) }
   const updateDocument = { $set: { ...attributes } }
@@ -35,7 +35,7 @@ export async function updateOrganization (id, attributes) {
   return await collection.updateOne(filter, updateDocument)
 }
 
-export async function deleteOrganization (id) {
+export async function remove (id) {
   const collection = await getCollection()
   const filter = { _id: ObjectId(id) }
 
