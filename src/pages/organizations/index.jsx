@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Layout from 'components/Layout'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchOrganizations } from '@dux/organizationsSlice'
-import { fecthTypesDocuments } from '@dux/documentsSlice'
+
 export { getServerSideProps } from 'lib/ssr'
 
 const Organizations = () => {

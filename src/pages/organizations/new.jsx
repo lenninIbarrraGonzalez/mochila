@@ -106,17 +106,29 @@ const Organization = () => {
   const onSubmit = data => {
     // console.log('DATA', data)
     const { departamento: departament } = data.departament
-    const { value: identificationTypes } = data.identificationTypes
-    const { value: identificationTypesUSer } = data.identificationTypesUser
+    const { value: identificationType } = data.identificationType
+    const { value: identificationTypeUSer } = data.identificationTypeUser
 
     const {
-      email, identification, legalRepresentative, municipality, name, nitCc, phone, resguardo, namesUser, phoneUser, emailUser
+      name, identificationNumber, legalRepresentative, identification, phone, email,
+      city, comminity, namesUser, identificationUser, phoneUser, emailUser, passwordUser
     } = data
 
-    console.log(name, nitCc, legalRepresentative, identificationTypes, identification, phone, email, departament, municipality, resguardo,
-      namesUser, identificationTypesUSer, phoneUser, emailUser
+    console.log(name, identificationNumber, legalRepresentative, identification, phone, email, departament,
+      city, comminity, namesUser, identificationTypeUSer, identificationUser, phoneUser, emailUser, passwordUser
     )
-    dispatch(createOrganization({ name, nitCc, legalRepresentative, identificationTypes, identification, phone, email, departament, municipality, resguardo }))
+    dispatch(createOrganization({
+      name,
+      identificationNumber,
+      legalRepresentative,
+      identificationType,
+      identification,
+      phone,
+      email,
+      departament,
+      city,
+      comminity
+    }))
     router.push('/organizations')
   }
 
@@ -165,15 +177,15 @@ const Organization = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <TextField
-                    name='nitCc'
-                    id='nitCc'
+                    name='identificationNumber'
+                    id='identificationNumber'
                     inputRef={register({ required: true })}
                     className={classes.TextField}
                     label='NIT o Documento'
                     variant='outlined'
                     fullWidth
                   />
-                  {errors.nitCc && (
+                  {errors.identificationNumber && (
                     <Typography variant='caption' color='error'>
                       <InfoIcon color='error' fontSize='small' />
                       Campo obligatorio
@@ -199,7 +211,7 @@ const Organization = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <FormControl className={classes.formControl} variant='outlined'>
-                    <InputLabel ref={inputLabel} id='identificationTypes'>
+                    <InputLabel ref={inputLabel} id='identificationType'>
                       Tipo de Documento
                     </InputLabel>
                     <Controller
@@ -214,15 +226,15 @@ const Organization = () => {
                           })}
                         </Select>
                     }
-                      name='identificationTypes'
-                      id='identificationTypes'
+                      name='identificationType'
+                      id='identificationType'
                       variant='outlined'
                       className={classes.selectInput}
                       control={control}
                       rules={{ required: true }}
                       defaultValue=''
                     />
-                    {errors.identificationTypes && (
+                    {errors.identificationType && (
                       <Typography variant='caption' color='error'>
                         <InfoIcon color='error' fontSize='small' />
                         Campo obligatorio
@@ -345,7 +357,7 @@ const Organization = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <FormControl className={classes.formControl} variant='outlined'>
-                    <InputLabel ref={inputLabel} id='municipality'>
+                    <InputLabel ref={inputLabel} id='city'>
                       Municipio
                     </InputLabel>
                     <Controller
@@ -365,15 +377,15 @@ const Organization = () => {
                             })}
                         </Select>
                     }
-                      name='municipality'
-                      id='municipality'
+                      name='city'
+                      id='city'
                       variant='outlined'
                       rules={{ required: true }}
                       className={classes.selectInput}
                       control={control}
                       defaultValue=''
                     />
-                    {errors.municipality && (
+                    {errors.city && (
                       <Typography variant='caption' color='error'>
                         <InfoIcon color='error' fontSize='small' />
                         Campo obligatorio
@@ -383,15 +395,15 @@ const Organization = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <TextField
-                    name='resguardo'
-                    id='resguardo'
+                    name='comminity'
+                    id='comminity'
                     className={classes.TextField}
                     label='Resguardo y/o Cabildo'
                     variant='outlined'
                     fullWidth
                     inputRef={register({ required: true })}
                   />
-                  {errors.resguardo && (
+                  {errors.comminity && (
                     <Typography variant='caption' color='error'>
                       <InfoIcon color='error' fontSize='small' />
                       Campo obligatorio
@@ -432,7 +444,7 @@ const Organization = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <FormControl className={classes.formControl} variant='outlined'>
-                    <InputLabel ref={inputLabel} id='identificationTypesUser'>
+                    <InputLabel ref={inputLabel} id='identificationTypeUser'>
                       Tipo de Documento
                     </InputLabel>
                     <Controller
@@ -447,21 +459,38 @@ const Organization = () => {
                           })}
                         </Select>
                     }
-                      name='identificationTypesUser'
-                      id='identificationTypesUser'
+                      name='identificationTypeUser'
+                      id='identificationTypeUser'
                       variant='outlined'
                       className={classes.selectInput}
                       control={control}
                       rules={{ required: true }}
                       defaultValue=''
                     />
-                    {errors.identificationTypesUser && (
+                    {errors.identificationTypeUser && (
                       <Typography variant='caption' color='error'>
                         <InfoIcon color='error' fontSize='small' />
                         Campo obligatorio
                       </Typography>
                     )}
                   </FormControl>
+                </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <TextField
+                    name='identificationUser'
+                    id='identificationUser'
+                    label='Número de Documento'
+                    className={classes.TextField}
+                    variant='outlined'
+                    fullWidth
+                    inputRef={register({ required: true })}
+                  />
+                  {errors.identificationUser && (
+                    <Typography variant='caption' color='error'>
+                      <InfoIcon color='error' fontSize='small' />
+                      Campo obligatorio
+                    </Typography>
+                  )}
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <TextField
@@ -522,6 +551,24 @@ const Organization = () => {
                         className={classes.errorIcon}
                       />
                       {errors.emailUser.message}
+                    </Typography>
+                  )}
+                </Grid>
+                <Grid item xs={12} sm={6} md={6}>
+                  <TextField
+                    className={classes.TextField}
+                    name='passwordUser'
+                    label='Contraseña'
+                    id='passwordUser'
+                    type='password'
+                    variant='outlined'
+                    fullWidth
+                    inputRef={register({ required: true })}
+                  />
+                  {errors.passwordUser && (
+                    <Typography variant='caption' color='error'>
+                      <InfoIcon color='error' fontSize='small' />
+                      Campo obligatorio
                     </Typography>
                   )}
                 </Grid>

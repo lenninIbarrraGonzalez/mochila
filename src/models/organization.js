@@ -14,9 +14,22 @@ export async function findAll () {
   return collection.find({}).limit(1000).toArray()
 }
 
-export async function create ({ name, nitCc, legalRepresentative, identificationTypes, identification, phone, email, departament, municipality, resguardo }) {
+export async function create ({
+  name, identificationNumber, legalRepresentative, identification, phone, email,
+  departament, city, comminity
+}) {
   const collection = await getCollection()
-  const document = { name, nitCc, legalRepresentative, identificationTypes, identification, phone, email, departament, municipality, resguardo }
+  const document = {
+    name,
+    identificationNumber,
+    legalRepresentative,
+    identification,
+    phone,
+    email,
+    departament,
+    city,
+    comminity
+  }
 
   return await collection.insertOne(document)
 }
