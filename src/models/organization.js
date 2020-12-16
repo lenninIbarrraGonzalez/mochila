@@ -16,7 +16,7 @@ export async function findAll () {
 
 export async function create ({
   name, identificationNumber, legalRepresentative, identification, phone, email,
-  departament, city, comminity
+  departament, city, community
 }) {
   const collection = await getCollection()
   const document = {
@@ -28,7 +28,7 @@ export async function create ({
     email,
     departament,
     city,
-    comminity
+    community
   }
 
   return await collection.insertOne(document)

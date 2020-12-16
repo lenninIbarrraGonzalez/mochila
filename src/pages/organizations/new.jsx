@@ -111,11 +111,11 @@ const Organization = () => {
 
     const {
       name, identificationNumber, legalRepresentative, identification, phone, email,
-      city, comminity, namesUser, identificationUser, phoneUser, emailUser, passwordUser
+      city, community, namesUser, identificationUser, phoneUser, emailUser, passwordUser
     } = data
 
     console.log(name, identificationNumber, legalRepresentative, identification, phone, email, departament,
-      city, comminity, namesUser, identificationTypeUSer, identificationUser, phoneUser, emailUser, passwordUser
+      city, community, namesUser, identificationTypeUSer, identificationUser, phoneUser, emailUser, passwordUser
     )
     dispatch(createOrganization({
       name,
@@ -127,7 +127,7 @@ const Organization = () => {
       email,
       departament,
       city,
-      comminity
+      community
     }))
     router.push('/organizations')
   }
@@ -395,15 +395,15 @@ const Organization = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <TextField
-                    name='comminity'
-                    id='comminity'
+                    name='community'
+                    id='community'
                     className={classes.TextField}
                     label='Resguardo y/o Cabildo'
                     variant='outlined'
                     fullWidth
                     inputRef={register({ required: true })}
                   />
-                  {errors.comminity && (
+                  {errors.community && (
                     <Typography variant='caption' color='error'>
                       <InfoIcon color='error' fontSize='small' />
                       Campo obligatorio
