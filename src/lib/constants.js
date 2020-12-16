@@ -1,55 +1,55 @@
 export const typesProjects = [
   {
     key: 1,
-    nameproject: 'Infraestructura'
+    value: 'Infraestructura'
   },
   {
     key: 2,
-    nameproject: 'Ambiente'
+    value: 'Ambiente'
   },
   {
     key: 3,
-    nameproject: 'Cultura'
+    value: 'Cultura'
   },
   {
     key: 4,
-    nameproject: 'Derecho propio'
+    value: 'Derecho propio'
   },
   {
     key: 5,
-    nameproject: 'Deporte'
+    value: 'Deporte'
   },
   {
     key: 6,
-    nameproject: 'Identidad'
+    value: 'Identidad'
   },
   {
     key: 7,
-    nameproject: 'Jóvenes'
+    value: 'Jóvenes'
   },
   {
     key: 8,
-    nameproject: 'Mujer'
+    value: 'Mujer'
   },
   {
     key: 9,
-    nameproject: 'Víctimas'
+    value: 'Víctimas'
   },
   {
     key: 10,
-    nameproject: 'Seguridad alimentaria'
+    value: 'Seguridad alimentaria'
   },
   {
     key: 11,
-    nameproject: 'Adulto mayor'
+    value: 'Adulto mayor'
   },
   {
     key: 12,
-    nameproject: 'Población con discapacidad'
+    value: 'Población con discapacidad'
   },
 
   {
     key: 14,
-    nameproject: 'Otro'
+    value: 'Otro'
   }
 ]

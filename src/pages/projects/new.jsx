@@ -109,13 +109,13 @@ const ComponentNewProject = () => {
   const dispatch = useDispatch()
   const onSubmit = (data) => {
     console.log('envio de datos: ', data)
-    const { nameproject: projectType } = data.projectType
+    const { value: projectType } = data.projectType
 
     const {
       projectName,
       projectLocation,
       projectValueInLetters,
-      projectValueInNumber,
+      projectValueInNumbers,
       structuringName,
       structuringPhone,
       structuringAddress,
@@ -133,7 +133,7 @@ const ComponentNewProject = () => {
           projectType,
           projectLocation,
           projectValueInLetters,
-          projectValueInNumber,
+          projectValueInNumbers,
           structuringName,
           structuringPhone,
           structuringAddress,
@@ -188,7 +188,7 @@ const ComponentNewProject = () => {
                           {typeProject.map((doc, index) => {
                             return (
                               <MenuItem key={index} value={doc}>
-                                {doc.nameproject}
+                                {doc.value}
                               </MenuItem>
                             )
                           })}
@@ -246,15 +246,15 @@ const ComponentNewProject = () => {
                 </Grid>
                 <Grid item xs={12} sm={6} md={6}>
                   <TextField
-                    name='projectValueInNumber'
-                    id='projectValueInNumber'
+                    name='projectValueInNumbers'
+                    id='projectValueInNumbers'
                     label='Valor en números del proyecto'
                     inputRef={register({ required: true })}
                     className={classes.TextField}
                     variant='outlined'
                     fullWidth
                   />
-                  {errors.projectValueInNumber && (
+                  {errors.projectValueInNumbers && (
                     <Typography variant='caption' color='error'>
                       <InfoIcon color='error' fontSize='small' />
                       Campo obligatorio
