@@ -114,10 +114,6 @@ const Organization = () => {
       city, community
     } = data
 
-    console.log(name, identificationNumber, legalRepresentative, identificationType, identification, phone, email, departament,
-      city, community
-    )
-
     data = { name, identificationNumber, legalRepresentative, identificationType, identification, phone, email, departament, city, community }
     dispatch(updateOrganization({ id, data }))
     router.push('/organizations')
