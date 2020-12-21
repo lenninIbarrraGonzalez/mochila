@@ -103,7 +103,7 @@ const useStyles = makeStyles((theme) => ({
   }
 }))
 
-const ComponentNewProject = () => {
+const Project = () => {
   const { register, handleSubmit, control, errors } = useForm(
     {
       mode: 'onSubmit',
@@ -702,4 +702,4 @@ const ComponentNewProject = () => {
   )
 }
 
-export default ComponentNewProject
+export default Project
