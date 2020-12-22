@@ -25,6 +25,9 @@ const Header = () => {
                   <Link href='/projects'> Projects</Link>
                 </li>
                 <li>
+                  <Link href='/registerUsers'> Users</Link>
+                </li>
+                <li>
                   <Link href='/profile'>{`Perfíl (${user.name})`}</Link>
                 </li>
                 <li>

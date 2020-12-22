@@ -1378,3 +1378,18 @@ export const ATTACHED_TYPES = [
     value: 'Otros'
   }
 ]
+
+export const ROLES_TYPES = [
+  {
+    key: 0,
+    value: 'SuperAdmin'
+  },
+  {
+    key: 1,
+    value: 'Administrador'
+  },
+  {
+    key: 2,
+    value: 'Operador'
+  }
+]
