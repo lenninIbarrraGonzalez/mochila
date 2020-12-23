@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import Layout from 'components/Layout'
 import { IDENTIFICATION_TYPES, ROLES_TYPES } from 'lib/constans'
 import { useForm, Controller } from 'react-hook-form'
-import { createRegisterUser } from 'dux/registerUsersSlice'
+import { createUser } from '@dux/usersSlice'
 
 import {
   CircularProgress,
@@ -69,7 +69,7 @@ const NewUSer = () => {
   const [labelWidth, setLabelWidth] = useState(0)
   const docTypes = IDENTIFICATION_TYPES
   const rolesTypes = ROLES_TYPES
-  const isLoading = useSelector(state => state.registerUsers.isLoading)
+  const isLoading = useSelector(state => state.users.isLoading)
   const labelWidthTypeProject = labelWidth + 120
   const dispatch = useDispatch()
 
@@ -77,8 +77,8 @@ const NewUSer = () => {
     const {
       userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol
     } = data
-    dispatch(createRegisterUser({ userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol }))
-    router.push('/registerUsers')
+    dispatch(createUser({ userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol }))
+    router.push('/users')
   }
 
   useEffect(() => {

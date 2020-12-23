@@ -1,7 +1,7 @@
 import { ObjectId } from 'mongodb'
 import { connectToDatabase } from 'lib/mongodb'
 
-const COLLECTION_NAME = 'registerUsers'
+const COLLECTION_NAME = 'users'
 
 async function getCollection () {
   const { db } = await connectToDatabase()

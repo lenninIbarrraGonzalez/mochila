@@ -1,14 +1,14 @@
 import { combineReducers } from '@reduxjs/toolkit'
-import userReducer from './userSlice'
+import loginReducer from './loginSlice'
 import organizationsReducer from './organizationsSlice'
 import projectsReducer from './projectsSlice'
-import registerUsersReducer from './registerUsersSlice'
+import usersReducer from './usersSlice'
 
 const rootReducer = combineReducers({
-  user: userReducer,
+  login: loginReducer,
   organizations: organizationsReducer,
   projects: projectsReducer,
-  registerUsers: registerUsersReducer
+  users: usersReducer
 })
 
 export default rootReducer

@@ -1,23 +1,23 @@
 import { handleDefault } from 'lib/apiUtils'
-import * as projectModel from 'models/registerUser'
+import * as userModel from 'models/user'
 
 const ALLOWED_METHODS = ['GET', 'POST']
 
 async function handleGet (req, res) {
-  const registerUsers = await projectModel.findAll()
+  const users = await userModel.findAll()
 
   // TODO: Send the right status code according the operation result
-  res.status(200).json(registerUsers)
+  res.status(200).json(users)
 }
 
 async function handlePost (req, res) {
   const { body } = req
   const attributes = JSON.parse(body)
-  const { insertedId: id } = await projectModel.create(attributes)
-  const registerUser = await projectModel.get(id)
+  const { insertedId: id } = await userModel.create(attributes)
+  const user = await userModel.get(id)
 
   // TODO: Send the right status code according the operation result
-  res.status(200).json(registerUser)
+  res.status(200).json(user)
 }
 
 // TODO: Add authorization using Auth0

@@ -15,7 +15,7 @@ export const IDENTIFICATION_TYPES = [
 
 export const LOCATION = [
   {
-    id_departamento: 0,
+    id_departamento: '0',
     departamento: 'Amazonas',
     ciudades: ['Leticia', 'Puerto Nari\u00f1o']
   },
@@ -1381,15 +1381,15 @@ export const ATTACHED_TYPES = [
 
 export const ROLES_TYPES = [
   {
-    key: 0,
-    value: 'SuperAdmin'
+    key: '0',
+    value: 'admin'
   },
   {
-    key: 1,
-    value: 'Administrador'
+    key: '1',
+    value: 'manager'
   },
   {
-    key: 2,
-    value: 'Operador'
+    key: '2',
+    value: 'reader'
   }
 ]

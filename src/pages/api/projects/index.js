@@ -1,10 +1,10 @@
 import { handleDefault } from 'lib/apiUtils'
-import * as projectModel from 'models/project'
+import * as userModel from 'models/project'
 
 const ALLOWED_METHODS = ['GET', 'POST']
 
 async function handleGet (req, res) {
-  const projects = await projectModel.findAll()
+  const projects = await userModel.findAll()
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(projects)
@@ -13,8 +13,8 @@ async function handleGet (req, res) {
 async function handlePost (req, res) {
   const { body } = req
   const attributes = JSON.parse(body)
-  const { insertedId: id } = await projectModel.create(attributes)
-  const project = await projectModel.get(id)
+  const { insertedId: id } = await userModel.create(attributes)
+  const project = await userModel.get(id)
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(project)
