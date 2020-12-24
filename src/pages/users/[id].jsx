@@ -261,11 +261,11 @@ const User = () => {
                     <Controller
                       as={
                         <Select labelWidth={labelWidth}>
-                          {rolesTypes.filter((rol) => rol.key !== 'admin')
-                            .map((rol, index) => {
+                          {rolesTypes.filter((role) => role.key !== 'admin')
+                            .map((role, index) => {
                               return (
-                                <MenuItem key={index} value={rol.value}>
-                                  {rol.value}
+                                <MenuItem key={index} value={role.value}>
+                                  {role.value}
                                 </MenuItem>
                               )
                             })}
