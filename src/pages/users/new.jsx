@@ -60,7 +60,7 @@ const useStyles = makeStyles((theme) => ({
   }
 }))
 
-const NewUSer = () => {
+const User = () => {
   const { register, handleSubmit, control, errors } = useForm()
   const router = useRouter()
 
@@ -255,7 +255,7 @@ const NewUSer = () => {
                     <Controller
                       as={
                         <Select labelWidth={labelWidth}>
-                          {rolesTypes.filter((rol) => rol.key > 0)
+                          {rolesTypes.filter((rol) => rol.key !== 'admin')
                             .map((rol, index) => {
                               return (
                                 <MenuItem key={index} value={rol.value}>
@@ -301,4 +301,4 @@ const NewUSer = () => {
   )
 }
 
-export default NewUSer
+export default User
