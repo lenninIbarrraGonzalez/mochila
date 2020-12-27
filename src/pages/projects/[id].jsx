@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import Layout from '@components/Layout'
+import Layout from 'components/Layout'
 import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
 import { fetchProjectById, updateProject } from 'dux/projectsSlice'

@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef } from 'react'
 import { useForm, Controller } from 'react-hook-form'
-import Layout from '@components/Layout'
+import Layout from 'components/Layout'
 import { useDispatch } from 'react-redux'
 import { createProject } from 'dux/projectsSlice'
 import { PROJECTS_TYPES, ATTACHED_TYPES } from '../../lib/constans'

@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import { useForm, Controller } from 'react-hook-form'
-import Layout from '@components/Layout'
+import Layout from 'components/Layout'
 import { useDispatch, useSelector } from 'react-redux'
 import { IDENTIFICATION_TYPES, LOCATION } from 'lib/constans'
 import { createOrganization } from 'dux/organizationsSlice'
