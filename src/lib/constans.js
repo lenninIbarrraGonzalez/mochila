@@ -342,7 +342,7 @@ export const DEPARTAMENTS = [
     codigo_departamento: '99',
     id_pais: '170',
     nombre: 'VICHADA'
-  }
+ }
 ]
 
 export const PROJECTS_TYPES = [
