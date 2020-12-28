@@ -104,11 +104,10 @@ const Organization = () => {
   const onSubmit = data => {
     const { nombre: departament } = data.departament
     const { value: identificationType } = data.identificationType
-    const { value: identificationTypeUSer } = data.identificationTypeUser
 
     const {
       name, identificationNumber, legalRepresentative, identification, phone, email,
-      city, community, namesUser, identificationUser, phoneUser, emailUser, passwordUser
+      city, community
     } = data
 
     dispatch(createOrganization({

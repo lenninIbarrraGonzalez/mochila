@@ -1,17 +1,5 @@
-export const IDENTIFICATION_TYPES = [
-  {
-    key: 'CC',
-    value: 'Cédula de Ciudadanía'
-  },
-  {
-    key: 'TI',
-    value: 'Tarjeta de Identidad'
-  },
-  {
-    key: 'CE',
-    value: 'Cedula de Extranjería'
-  }
-]
+export { default as IDENTIFICATION_TYPES } from 'seeds/identificationTypes.json'
+
 export const DEPARTAMENTS = [
   {
     id_departamento: '1',
@@ -394,7 +382,6 @@ export const PROJECTS_TYPES = [
     key: 12,
     value: 'Población con discapacidad'
   },
-
   {
     key: 14,
     value: 'Otro'
