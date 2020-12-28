@@ -1,6 +1,6 @@
 export { default as IDENTIFICATION_TYPES } from 'seeds/identificationTypes.json'
 export { default as DEPARTAMENTS } from 'seeds/departaments.json'
 export { default as PROJECTS_TYPES } from 'seeds/projectsTypes.json'
-export { default as ATTACHED_TYPES } from 'seeds/attachedTypes.json'
+export { default as ATTACHMENT_TYPES } from 'seeds/attachmentTypes.json'
 export { default as ROLES_TYPES } from 'seeds/rolesTypes.json'
 export { default as CITIES } from 'seeds/cities.json'
