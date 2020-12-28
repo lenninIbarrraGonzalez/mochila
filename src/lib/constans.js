@@ -330,7 +330,7 @@ export const DEPARTAMENTS = [
     codigo_departamento: '99',
     id_pais: '170',
     nombre: 'VICHADA'
- }
+  }
 ]
 
 export const PROJECTS_TYPES = [
@@ -382,7 +382,6 @@ export const PROJECTS_TYPES = [
     key: 12,
     value: 'Población con discapacidad'
   },
-
   {
     key: 14,
     value: 'Otro'
