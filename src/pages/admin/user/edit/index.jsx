@@ -221,7 +221,7 @@ const ComponentListUsers = () => {
                         <TableCell align='left'>organizacion</TableCell>
                         <TableCell align='left'>{row.userRol}</TableCell>
                         <TableCell align='left'>
-                          <Link href={`/admin/user/modify/${row._id}`}>
+                          <Link href={`/admin/user/edit/${row._id}`}>
                             <CreateIcon />
                           </Link>
                         </TableCell>

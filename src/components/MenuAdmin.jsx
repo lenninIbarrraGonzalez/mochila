@@ -52,7 +52,7 @@ const MenuAdmin = () => {
           <ListItemText>Listar usuarios</ListItemText>
         </ListItem>
       </Link>
-      <Link href='/admin/user/modify'>
+      <Link href='/admin/user/edit'>
         <ListItem button>
           <ListItemIcon>
             <PeopleSharpIcon />
