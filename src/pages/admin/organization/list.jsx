@@ -223,7 +223,7 @@ const ComponentListOrganizations = () => {
                         <TableCell align='left'>{row.name}</TableCell>
                         <TableCell align='left'>
                           <Link
-                            href={`/admin/modify-organization/${row._id}`}
+                            href={`/admin/organization/${row._id}`}
                           >
                             <SearchIcon />
                           </Link>

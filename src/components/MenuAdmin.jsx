@@ -36,7 +36,7 @@ const MenuAdmin = () => {
         </ListItem>
       </Link>
 
-      <Link href='/admin/modify-organization'>
+      <Link href='/admin/organization/list'>
         <ListItem button>
           <ListItemIcon>
             <BorderColorIcon />
