@@ -6,6 +6,7 @@ import { fetchOrganizations } from '@dux/organizationsSlice'
 import PropTypes from 'prop-types'
 import { makeStyles } from '@material-ui/core/styles'
 import {
+  CircularProgress,
   Table,
   TableBody,
   TableCell,
@@ -133,6 +134,7 @@ const useStyles = makeStyles((theme) => ({
 
 const ComponentListOrganizations = () => {
   const dispatch = useDispatch()
+  const isLoading = useSelector(state => state.organizations.isLoading)
   const organizations = useSelector(state => state.organizations.data)
   useEffect(() => {
     dispatch(fetchOrganizations())
@@ -168,8 +170,11 @@ const ComponentListOrganizations = () => {
     rowsPerPage -
     Math.min(rowsPerPage, organizations.length - page * rowsPerPage)
 
+  if (isLoading) {
+    return <CircularProgress />
+  }
   return (
-    <Layout pageTitle='Organización'>
+    <Layout pageTitle='modificar organizaciones'>
       <Container className={classes.container}>
         <Box display='flex' justifyContent='center' className={classes.box}>
           <Typography variant='h4' color='primary'>
@@ -218,7 +223,7 @@ const ComponentListOrganizations = () => {
                         <TableCell align='left'>{row.name}</TableCell>
                         <TableCell align='left'>
                           <Link
-                            href={`/admin/modifyorganization/${row._id}`}
+                            href={`/admin/modify-organization/${row._id}`}
                           >
                             <SearchIcon />
                           </Link>
