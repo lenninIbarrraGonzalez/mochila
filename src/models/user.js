@@ -15,11 +15,11 @@ export async function findAll () {
 }
 
 export async function create ({
-  userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol
+  userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol, userState
 }) {
   const collection = await getCollection()
   const document = {
-    userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol
+    userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol, userState
   }
 
   return await collection.insertOne(document)

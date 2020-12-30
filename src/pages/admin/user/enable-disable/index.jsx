@@ -217,11 +217,11 @@ export default function ComponentListEnableDisableUsersclient () {
                         <TableCell align='left'>organizacion</TableCell>
                         <TableCell align='left'>{row.userRol}</TableCell>
                         <TableCell align='left'>
-                          {/* {row.estado === true ? 'Activo' : 'Inactivo'} */}
+                          {row.userState === true ? 'Activo' : 'Inactivo'}
                         </TableCell>
                         <TableCell align='left'>
                           <Link
-                            href='/'
+                            href={`/admin/user/enable-disable/${row._id}`}
                           >
                             <CheckCircleOutlineIcon color='primary' />
                           </Link>
