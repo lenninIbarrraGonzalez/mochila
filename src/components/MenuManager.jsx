@@ -32,13 +32,15 @@ const MenuManager = () => {
           <ListItemText>Inicio</ListItemText>
         </ListItem>
       </Link>
+      <Link href='/manager/user/new'>
+        <ListItem button>
+          <ListItemIcon>
+            <CreateIcon />
+          </ListItemIcon>
+          <ListItemText>Crear usuarios</ListItemText>
+        </ListItem>
+      </Link>
 
-      <ListItem button>
-        <ListItemIcon>
-          <CreateIcon />
-        </ListItemIcon>
-        <ListItemText>Crear usuarios</ListItemText>
-      </ListItem>
       <ListItem button>
         <ListItemIcon>
           <ListIcon />

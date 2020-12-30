@@ -10,6 +10,7 @@ import {
   CardActions,
   Button
 } from '@material-ui/core'
+import Grid from '@material-ui/core/Grid'
 import { makeStyles } from '@material-ui/core/styles'
 import { fetchProjects } from '@dux/projectsSlice'
 
@@ -71,29 +72,33 @@ const Dashboard = () => {
           </Typography>
         </Box>
         <div className={classes.root}>
-          {projects.map((row, index) => {
-            return (
-              <Card className={classes.card} key={index}>
-                <CardContent>
-                  <Typography variant='h6' color='textSecondary' gutterBottom>
-                    {row?.projectName}
-                  </Typography>
-                  <Typography variant='h6' component='h2'>
-                    {row?.projectLocation}
-                  </Typography>
-                  <Typography variant='h6' component='h2'>
-                    {row?.projectType}
-                  </Typography>
-                  <Typography className={classes.pos} color='textSecondary'>
-                    {row?.projectValueInNumbers}
-                  </Typography>
-                </CardContent>
-                <CardActions>
-                  <Button size='small'>Ver más</Button>
-                </CardActions>
-              </Card>
-            )
-          })}
+          <Grid container spacing={3}>
+            {projects.map((row, index) => {
+              return (
+                <Grid item xs key={index}>
+                  <Card className={classes.card}>
+                    <CardContent>
+                      <Typography variant='h6' color='textSecondary' gutterBottom>
+                        {row?.projectName}
+                      </Typography>
+                      <Typography variant='h6' component='h2'>
+                        {row?.projectLocation}
+                      </Typography>
+                      <Typography variant='h6' component='h2'>
+                        {row?.projectType}
+                      </Typography>
+                      <Typography className={classes.pos} color='textSecondary'>
+                        {row?.projectValueInNumbers}
+                      </Typography>
+                    </CardContent>
+                    <CardActions>
+                      <Button size='small'>Ver más</Button>
+                    </CardActions>
+                  </Card>
+                </Grid>
+              )
+            })}
+          </Grid>
         </div>
       </Container>
     </Layout>
