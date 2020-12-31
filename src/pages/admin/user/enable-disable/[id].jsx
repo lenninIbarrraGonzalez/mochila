@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
-import { fetchUserById, updateStateUser } from '@dux/usersSlice'
+import { fetchUserById, updateUserStatus } from '@dux/usersSlice'
 import Layout from 'components/Layout'
 import {
   CircularProgress,
@@ -68,13 +68,13 @@ const DisableEnableUser = () => {
   }, [dispatch, id])
 
   useEffect(() => {
-    setEstado(user?.userState)
+    setEstado(user?.userStatus)
   }, [user])
 
   const handleState = () => {
     const data = !estado
     dispatch(
-      updateStateUser({
+      updateUserStatus({
         id,
         data
       })
@@ -190,7 +190,7 @@ const DisableEnableUser = () => {
                   Estado
                 </Typography>
                 <Typography color='initial' className={classes.userInfo}>
-                  {user?.userState === true ? 'Activo' : 'Inactivo'}
+                  {user?.userStatus === true ? 'Activo' : 'Inactivo'}
                 </Typography>
               </Grid>
 
@@ -215,7 +215,7 @@ const DisableEnableUser = () => {
                 type='submit'
                 onClick={handleState}
               >
-                {user?.userState === true ? 'Deshabilitar' : 'habilitar'}
+                {user?.userStatus === true ? 'Deshabilitar' : 'habilitar'}
               </Button>
             </div>
           </Card>

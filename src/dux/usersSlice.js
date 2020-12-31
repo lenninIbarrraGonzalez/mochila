@@ -34,8 +34,8 @@ export const updateUser = createAsyncThunk('users/update', async ({ id, data }) 
   return await response.json()
 })
 
-export const updateStateUser = createAsyncThunk('users/updateState', async ({ id, data }) => {
-  const response = await fetch(`/api/users/state/${id}`, {
+export const updateUserStatus = createAsyncThunk('users/updateUserStatus', async ({ id, data }) => {
+  const response = await fetch(`/api/users/status/${id}`, {
     method: 'POST',
     body: JSON.stringify(data)
   })
@@ -81,10 +81,10 @@ const usersSlice = createSlice({
 
       state.isLoading = false
     },
-    [updateStateUser.pending]: (state, action) => {
+    [updateUserStatus.pending]: (state, action) => {
       state.isLoading = true
     },
-    [updateStateUser.fulfilled]: (state, action) => {
+    [updateUserStatus.fulfilled]: (state, action) => {
       const { id, ...rest } = action.payload
       const index = state.data.findIndex((user) => user.id === id)
 

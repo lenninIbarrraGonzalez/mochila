@@ -217,7 +217,7 @@ export default function ComponentListEnableDisableUsersclient () {
                         <TableCell align='left'>organizacion</TableCell>
                         <TableCell align='left'>{row.userRol}</TableCell>
                         <TableCell align='left'>
-                          {row.userState === true ? 'Activo' : 'Inactivo'}
+                          {row.userStatus === true ? 'Activo' : 'Inactivo'}
                         </TableCell>
                         <TableCell align='left'>
                           <Link

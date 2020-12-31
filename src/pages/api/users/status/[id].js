@@ -13,7 +13,7 @@ async function handleGet (req, res) {
 async function handlePost (req, res) {
   const { query: { id }, body } = req
   const attributes = JSON.parse(body)
-  await userModel.updateState(id, attributes)
+  await userModel.updateUserStatus(id, attributes)
   const user = await userModel.get(id)
 
   // TODO: Send the right status code according the operation result
