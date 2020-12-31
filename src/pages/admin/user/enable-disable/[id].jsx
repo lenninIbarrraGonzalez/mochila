@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useRouter } from 'next/router'
-import { fetchUserById, updateUser } from '@dux/usersSlice'
+import { fetchUserById, updateStateUser } from '@dux/usersSlice'
 import Layout from 'components/Layout'
 import {
   CircularProgress,
@@ -53,34 +53,40 @@ const useStyles = makeStyles((theme) => ({
   }
 }))
 
-const DisableEnableUser = (props) => {
+const DisableEnableUser = () => {
   const router = useRouter()
   const { id } = router.query
-  const [estado, setEstado] = useState(true)
+
   const classes = useStyles()
   const dispatch = useDispatch()
   const isLoading = useSelector(state => state.users.isLoading)
   const user = useSelector(state => state.users.current)
+  const [estado, setEstado] = useState('')
 
   useEffect(() => {
     dispatch(fetchUserById(id))
   }, [dispatch, id])
 
+  useEffect(() => {
+    setEstado(user?.userState)
+  }, [user])
+
   const handleState = () => {
-    setEstado(!estado)
+    const data = !estado
     dispatch(
-      updateUser({
+      updateStateUser({
         id,
-        estado
+        data
       })
     )
+    router.push('/admin')
   }
 
   if (isLoading) {
     return <CircularProgress />
   }
   return (
-    <>
+    <Layout pageTitle='habilitar - deshabilitar usuario'>
       <Container className={classes.container}>
         <div className={classes.root}>
           <Card raised className={classes.card}>
@@ -209,13 +215,13 @@ const DisableEnableUser = (props) => {
                 type='submit'
                 onClick={handleState}
               >
-                {estado === true ? 'Deshabilitar' : 'habilitar'}
+                {user?.userState === true ? 'Deshabilitar' : 'habilitar'}
               </Button>
             </div>
           </Card>
         </div>
       </Container>
-    </>
+    </Layout>
   )
 }
 
