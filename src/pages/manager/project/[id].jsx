@@ -94,6 +94,7 @@ const UserInfo = () => {
   const { id } = router.query
   const isLoading = useSelector(state => state.projects.isLoading)
   const project = useSelector(state => state.projects.current)
+  const attached = project?.attached
 
   useEffect(() => {
     dispatch(fetchProjectById(id))
@@ -396,7 +397,7 @@ const UserInfo = () => {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {project.attached.map((files, index) => (
+                    {attached?.map((files, index) => (
                       <TableRow key={index}>
                         <TableCell align='center'>{index + 1}</TableCell>
                         <TableCell align='center'>{files.attachedName}</TableCell>
