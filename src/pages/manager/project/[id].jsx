@@ -1,5 +1,10 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useRouter } from 'next/router'
+import Layout from 'components/Layout'
+import { useSelector, useDispatch } from 'react-redux'
+import { fetchProjectById } from 'dux/projectsSlice'
 import {
+  CircularProgress,
   Card,
   Container,
   Typography,
@@ -19,7 +24,7 @@ import {
   createMuiTheme,
   ThemeProvider
 } from '@material-ui/core/styles'
-import RadioButton from '../RadioButton'
+
 import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
 
 const theme = createMuiTheme()
@@ -84,32 +89,24 @@ const StyledTabletCell = withStyles((theme) => ({
   }
 }))(TableCell)
 
-function tableData (id, fileName, fileCategory, downloadFile) {
-  return { id, fileName, fileCategory, downloadFile }
-}
-
-const rows = [
-  tableData(1, 'Formato MGA', 'Formato MGA y Anexos', <CloudDownloadIcon />),
-  tableData(2, 'EBI', 'Ficha EBI', <CloudDownloadIcon />),
-  tableData(
-    3,
-    'Certificado de banco de proyectos',
-    'Certificado de banco.',
-    <CloudDownloadIcon />
-  ),
-  tableData(
-    4,
-    'Certificado de disponibilidad presupuestal',
-    'Certificado de disponibilidad presupuestal. (Municipio, Depto, Nación)',
-    <CloudDownloadIcon />
-  )
-]
-
 const UserInfo = () => {
+  const dispatch = useDispatch()
   const classes = useStyles()
+  const router = useRouter()
+  const { id } = router.query
+  const isLoading = useSelector(state => state.projects.isLoading)
+  const project = useSelector(state => state.projects.current)
+  console.log('PROJECT', project)
+
+  useEffect(() => {
+    dispatch(fetchProjectById(id))
+  }, [dispatch, id])
+  if (isLoading) {
+    return <CircularProgress />
+  }
 
   return (
-    <>
+    <Layout>
       <Container className={classes.container}>
         <div className={classes.root}>
           <Card raised className={classes.card}>
@@ -123,99 +120,99 @@ const UserInfo = () => {
                 Información del Proyecto
               </Typography>
             </Box>
-            <Typography variant='h4' color='primary' gutterBottom>
+            <Typography variant='h5' color='primary' gutterBottom>
               Datos del Proyecto
             </Typography>
             <Grid container spacing={2}>
-              <Grid item xs={6} sm={6} md={6}>
+              <Grid item xs={12} sm={6} md={6}>
                 <ThemeProvider theme={theme}>
                   <Typography
-                    variant='h6'
+                    variant='h7'
                     color='primary'
                     gutterBottom
                     className={classes.typography}
                   >
-                    Nombre del Proyecto
+                    Nombre del proyecto:
                   </Typography>
                   <Typography
-                    variant='h6'
+                    variant='h7'
                     color='initial'
                     className={classes.userInfo}
                   >
-                    Proyecto Panelero
+                    {' '}{project?.projectName}
                   </Typography>
                 </ThemeProvider>
               </Grid>
 
-              <Grid item xs={6} sm={6} md={6}>
+              <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Tipo de Proyecto
+                  Tipo de Proyecto:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  Productivo
-                </Typography>
-              </Grid>
-
-              <Grid item xs={6} sm={6} md={6}>
-                <Typography
-                  variant='h6'
-                  color='primary'
-                  gutterBottom
-                  className={classes.typography}
-                >
-                  Ubicación del Proyecto
-                </Typography>
-                <Typography
-                  variant='h6'
-                  color='initial'
-                  className={classes.userInfo}
-                >
-                  Tangua
-                </Typography>
-              </Grid>
-
-              <Grid item xs={6} sm={6} md={6}>
-                <Typography
-                  variant='h6'
-                  color='primary'
-                  gutterBottom
-                  className={classes.typography}
-                >
-                  Valor en letras del Proyecto
-                </Typography>
-                <Typography
-                  variant='h6'
-                  color='initial'
-                  className={classes.userInfo}
-                >
-                  Trescientos millones de Pesos
+                  {' '}{project?.projectType}
                 </Typography>
               </Grid>
 
               <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Valor en Números del Proyecto
+                  Ubicación del Proyecto:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  $ 300.000.000
+                  {' '}{project?.projectLocation}
+                </Typography>
+              </Grid>
+
+              <Grid item xs={12} sm={6} md={6}>
+                <Typography
+                  variant='h7'
+                  color='primary'
+                  gutterBottom
+                  className={classes.typography}
+                >
+                  Valor en letras del Proyecto:
+                </Typography>
+                <Typography
+                  variant='h7'
+                  color='initial'
+                  className={classes.userInfo}
+                >
+                  {' '}{project?.projectValueInLetters}
+                </Typography>
+              </Grid>
+
+              <Grid item xs={12} sm={6} md={6}>
+                <Typography
+                  variant='h7'
+                  color='primary'
+                  gutterBottom
+                  className={classes.typography}
+                >
+                  Valor en Números del Proyecto:
+                </Typography>
+                <Typography
+                  variant='h7'
+                  color='initial'
+                  className={classes.userInfo}
+                >
+                  {' '}$ {' '}{project?.projectValueInNumbers}
                 </Typography>
               </Grid>
 
@@ -225,75 +222,75 @@ const UserInfo = () => {
                 </Typography>
               </div>
 
-              <Grid item xs={6} sm={6} md={6}>
+              <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Nombre del estructurador
+                  Nombre del estructurador:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  Lennin Geovanny Ibarra González
+                  {' '}{project?.structuringName}
                 </Typography>
               </Grid>
 
-              <Grid item xs={6} sm={6} md={6}>
+              <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Teléfono del estructurador
+                  Teléfono del estructurador:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  314 441 5599
+                  {' '}{project?.structuringPhone}
                 </Typography>
               </Grid>
 
-              <Grid item xs={6} sm={6} md={6}>
+              <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Dirección del estructurador
+                  Dirección del estructurador:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  Administrador
+                  {' '}{project?.structuringAddress}
                 </Typography>
               </Grid>
 
-              <Grid item xs={6} sm={6} md={6}>
+              <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Email del estructurador
+                  Email del estructurador:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  ing.lennin@gmail.com
+                  {' '}{project?.structuringEmail}
                 </Typography>
               </Grid>
 
@@ -302,75 +299,86 @@ const UserInfo = () => {
                   Datos de quien registró el proyecto
                 </Typography>
               </div>
-              <Typography variant='h6' color='initial'>
-                ¿Quien registró el proyecto es el dueño de esta cuenta?
-              </Typography>
-
-              <div className={classes.checkWrapper}>
-                <RadioButton />
-              </div>
 
               <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Nombre de quien registra el proyecto
+                  Nombre de quien registra el proyecto:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  Lennin Geovanny Ibarra González
+                  {' '}{project?.registerName}
                 </Typography>
               </Grid>
 
               <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Teléfono de quien registra
+                  Teléfono de quien registra:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  314 441 5599
+                  {' '}{project?.registerPhone}
                 </Typography>
               </Grid>
 
               <Grid item xs={12} sm={6} md={6}>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='primary'
                   gutterBottom
                   className={classes.typography}
                 >
-                  Email de quien registra
+                  Dirección de quien registra:
                 </Typography>
                 <Typography
-                  variant='h6'
+                  variant='h7'
                   color='initial'
                   className={classes.userInfo}
                 >
-                  ing.lennin@gmail.com
+                  {' '}{project?.registerAddress}
+                </Typography>
+              </Grid>
+
+              <Grid item xs={12} sm={6} md={6}>
+                <Typography
+                  variant='h7'
+                  color='primary'
+                  gutterBottom
+                  className={classes.typography}
+                >
+                  Email de quien registra:
+                </Typography>
+                <Typography
+                  variant='h7'
+                  color='initial'
+                  className={classes.userInfo}
+                >
+                  {' '}{project?.registerEmail}
                 </Typography>
               </Grid>
 
               <div className={classes.titles}>
-                <Typography variant='h4' color='primary' gutterBottom>
+                <Typography variant='h5' color='primary' gutterBottom>
                   Archivos adjuntos del proyecto
                 </Typography>
               </div>
 
-              {/* <TableContainer
+              <TableContainer
                 component={Paper}
                 elevation={1}
                 className={classes.tableContainer}
@@ -391,29 +399,29 @@ const UserInfo = () => {
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {rows.map((files) => (
-                      <TableRow key={files.id}>
-                        <TableCell align='center'>{files.id}</TableCell>
-                        <TableCell align='center'>{files.fileName}</TableCell>
+                    {project.attached.map((files, index) => (
+                      <TableRow key={index}>
+                        <TableCell align='center'>{index + 1}</TableCell>
+                        <TableCell align='center'>{files.attachedName}</TableCell>
                         <TableCell align='center'>
-                          {files.fileCategory}
+                          {files.attachedType}
                         </TableCell>
                         <TableCell
                           align='center'
                           className={classes.downloadFile}
                         >
-                          {files.downloadFile}
+                          boton para descargar
                         </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
                 </Table>
-              </TableContainer> */}
+              </TableContainer>
             </Grid>
           </Card>
         </div>
       </Container>
-    </>
+    </Layout>
   )
 }
 
