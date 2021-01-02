@@ -40,13 +40,15 @@ const MenuManager = () => {
           <ListItemText>Crear usuarios</ListItemText>
         </ListItem>
       </Link>
+      <Link href='/manager/user'>
+        <ListItem button>
+          <ListItemIcon>
+            <ListIcon />
+          </ListItemIcon>
+          <ListItemText>Listar usuarios</ListItemText>
+        </ListItem>
+      </Link>
 
-      <ListItem button>
-        <ListItemIcon>
-          <ListIcon />
-        </ListItemIcon>
-        <ListItemText>Listar usuarios</ListItemText>
-      </ListItem>
       <ListItem button>
         <ListItemIcon>
           <PeopleSharpIcon />
@@ -63,12 +65,14 @@ const MenuManager = () => {
       <Typography variant='h6' color='primary'>
         Proyectos
       </Typography>
-      <ListItem button>
-        <ListItemIcon>
-          <FolderOpenIcon />
-        </ListItemIcon>
-        <ListItemText>Crear proyecto</ListItemText>
-      </ListItem>
+      <Link href='/manager/project/new'>
+        <ListItem button>
+          <ListItemIcon>
+            <FolderOpenIcon />
+          </ListItemIcon>
+          <ListItemText>Crear proyecto</ListItemText>
+        </ListItem>
+      </Link>
       <ListItem button>
         <ListItemIcon>
           <FormatListNumberedIcon />
