@@ -79,12 +79,14 @@ const MenuManager = () => {
         </ListItemIcon>
         <ListItemText>Listar proyecto</ListItemText>
       </ListItem>
-      <ListItem button>
-        <ListItemIcon>
-          <MenuBookIcon />
-        </ListItemIcon>
-        <ListItemText>Modificar proyecto</ListItemText>
-      </ListItem>
+      <Link href='/manager/project/edit'>
+        <ListItem button>
+          <ListItemIcon>
+            <MenuBookIcon />
+          </ListItemIcon>
+          <ListItemText>Modificar proyecto</ListItemText>
+        </ListItem>
+      </Link>
       <ListItem button>
         <ListItemIcon>
           <LibraryAddCheckIcon />
