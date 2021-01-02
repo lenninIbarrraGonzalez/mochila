@@ -25,8 +25,6 @@ import {
   ThemeProvider
 } from '@material-ui/core/styles'
 
-import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
-
 const theme = createMuiTheme()
 
 theme.typography.h5 = {
@@ -96,7 +94,6 @@ const UserInfo = () => {
   const { id } = router.query
   const isLoading = useSelector(state => state.projects.isLoading)
   const project = useSelector(state => state.projects.current)
-  console.log('PROJECT', project)
 
   useEffect(() => {
     dispatch(fetchProjectById(id))
