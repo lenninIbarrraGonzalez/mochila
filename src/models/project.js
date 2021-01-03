@@ -28,6 +28,7 @@ export async function create ({
   registerPhone,
   registerAddress,
   registerEmail,
+  projectStatus,
   attached
 }) {
   const collection = await getCollection()
@@ -45,6 +46,7 @@ export async function create ({
     registerPhone,
     registerAddress,
     registerEmail,
+    projectStatus,
     attached
   }
 
