@@ -226,7 +226,7 @@ export default function ListProjects () {
                         <TableCell align='left'>{row.projectStatus === true ? 'Activo' : 'Inactivo'}</TableCell>
                         <TableCell align='left'>
                           <Link
-                            href={`/manager/project/edit/${row._id}`}
+                            href={`/manager/project/enable-disable/${row._id}`}
                           >
                             <CheckCircleOutlineIcon />
                           </Link>

@@ -67,6 +67,14 @@ export async function update (id, attributes) {
   return await collection.updateOne(filter, updateDocument)
 }
 
+export async function updateProjectStatus (id, attributes) {
+  const collection = await getCollection()
+  const filter = { _id: ObjectId(id) }
+  const updateDocument = { $set: { projectStatus: attributes } }
+
+  return await collection.updateOne(filter, updateDocument)
+}
+
 export async function remove (id) {
   const collection = await getCollection()
   const filter = { _id: ObjectId(id) }
