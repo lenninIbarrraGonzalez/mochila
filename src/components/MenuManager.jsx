@@ -48,13 +48,14 @@ const MenuManager = () => {
           <ListItemText>Listar usuarios</ListItemText>
         </ListItem>
       </Link>
-
-      <ListItem button>
-        <ListItemIcon>
-          <PeopleSharpIcon />
-        </ListItemIcon>
-        <ListItemText>Modificar usuarios</ListItemText>
-      </ListItem>
+      <Link href='/manager/user/edit'>
+        <ListItem button>
+          <ListItemIcon>
+            <PeopleSharpIcon />
+          </ListItemIcon>
+          <ListItemText>Modificar usuarios</ListItemText>
+        </ListItem>
+      </Link>
       <ListItem button>
         <ListItemIcon>
           <HowToRegSharpIcon />
