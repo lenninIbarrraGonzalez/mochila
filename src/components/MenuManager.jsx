@@ -48,6 +48,22 @@ const MenuManager = () => {
           <ListItemText>Listar usuarios</ListItemText>
         </ListItem>
       </Link>
+     
+      <Link href='/manager/user/edit'>
+        <ListItem button>
+          <ListItemIcon>
+            <PeopleSharpIcon />
+          </ListItemIcon>
+          <ListItemText>Modificar usuarios</ListItemText>
+        </ListItem>
+      </Link>
+      <ListItem button>
+        <ListItemIcon>
+          <HowToRegSharpIcon />
+        </ListItemIcon>
+        <ListItemText>Habilitar/Deshabilitar usuarios</ListItemText>
+      </ListItem>
+
 
       <ListItem button>
         <ListItemIcon>
@@ -55,12 +71,16 @@ const MenuManager = () => {
         </ListItemIcon>
         <ListItemText>Modificar usuarios</ListItemText>
       </ListItem>
-      <ListItem button>
-        <ListItemIcon>
-          <HowToRegSharpIcon />
-        </ListItemIcon>
-        <ListItemText>Habilitar/Deshabilitar usuarios</ListItemText>
-      </ListItem>
+      <Link href='/manager/user/enable-disable'>
+        <ListItem button>
+          <ListItemIcon>
+            <HowToRegSharpIcon />
+          </ListItemIcon>
+          <ListItemText>Habilitar/Deshabilitar usuarios</ListItemText>
+        </ListItem>
+      </Link>
+
+
       <Divider />
       <Typography variant='h6' color='primary'>
         Proyectos
@@ -93,6 +113,28 @@ const MenuManager = () => {
         </ListItemIcon>
         <ListItemText>Habilitar/deshabilitar</ListItemText>
       </ListItem>
+      <Link href='/manager/project'>
+        <ListItem button>
+          <ListItemIcon>
+            <FormatListNumberedIcon />
+          </ListItemIcon>
+          <ListItemText>Listar proyecto</ListItemText>
+        </ListItem>
+      </Link>
+      <ListItem button>
+        <ListItemIcon>
+          <MenuBookIcon />
+        </ListItemIcon>
+        <ListItemText>Modificar proyecto</ListItemText>
+      </ListItem>
+      <Link href='/manager/project/enable-disable'>
+        <ListItem button>
+          <ListItemIcon>
+            <LibraryAddCheckIcon />
+          </ListItemIcon>
+          <ListItemText>Habilitar/deshabilitar</ListItemText>
+        </ListItem>
+      </Link>
       <ListItem button>
         <ListItemIcon>
           <CardMembershipIcon />
