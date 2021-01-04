@@ -173,7 +173,7 @@ export default function ComponentListEnableDisableUsersclient () {
       <Container className={classes.container}>
         <Box display='flex' justifyContent='center' className={classes.box}>
           <Typography variant='h4' color='primary'>
-            Habilitar / Deshabilitar usuarios
+            Habilitar o deshabilitar usuarios
           </Typography>
         </Box>
         <Paper className={classes.paper}>
