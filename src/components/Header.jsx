@@ -50,23 +50,9 @@ const Header = ({ actionOpen }) => {
             Banco de proyectos
           </Typography>
           <ul>
-            <li>
-              <Link href='/'>
-                <a>Inicio</a>
-              </Link>
-            </li>
             {user.isAuthenticated
               ? (
                 <>
-                  <li>
-                    <Link href='/organizations'> Organizaciones</Link>
-                  </li>
-                  <li>
-                    <Link href='/projects'> Projects</Link>
-                  </li>
-                  <li>
-                    <Link href='/users'> Users</Link>
-                  </li>
                   <li>
                     <Link href='/profile'>{`Perfíl (${user.name})`}</Link>
                   </li>
