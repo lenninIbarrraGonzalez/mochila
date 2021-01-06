@@ -6,14 +6,10 @@ import {
 } from '@material-ui/core'
 import { fetchUserById } from '@dux/usersSlice'
 import {
-  makeStyles,
-  createMuiTheme,
-  ThemeProvider
+  makeStyles
 } from '@material-ui/core/styles'
 import Layout from '@components/Layout'
 import Skeleton from '@material-ui/lab/Skeleton'
-
-const theme = createMuiTheme()
 
 const useStyles = makeStyles((theme) => ({
   root: {

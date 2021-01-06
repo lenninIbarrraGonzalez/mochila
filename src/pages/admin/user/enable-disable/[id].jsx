@@ -12,13 +12,9 @@ import {
   Button
 } from '@material-ui/core'
 import {
-  createMuiTheme,
-  ThemeProvider,
   makeStyles
 } from '@material-ui/core/styles'
 import Skeleton from '@material-ui/lab/Skeleton'
-
-const theme = createMuiTheme()
 
 const useStyles = makeStyles((theme) => ({
   root: {

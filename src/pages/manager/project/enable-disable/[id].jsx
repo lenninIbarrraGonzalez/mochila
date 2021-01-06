@@ -20,23 +20,9 @@ import {
 } from '@material-ui/core'
 import {
   withStyles,
-  makeStyles,
-  createMuiTheme,
-  ThemeProvider
+  makeStyles
 } from '@material-ui/core/styles'
 import Skeleton from '@material-ui/lab/Skeleton'
-
-const theme = createMuiTheme()
-
-theme.typography.h5 = {
-  fontSize: '2.2rem',
-  '@media (max-width:360px)': {
-    fontSize: '2rem'
-  },
-  [theme.breakpoints.up('md')]: {
-    fontSize: '1.4rem'
-  }
-}
 
 const useStyles = makeStyles((theme) => ({
   root: {
