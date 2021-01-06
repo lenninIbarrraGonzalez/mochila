@@ -141,23 +141,21 @@ const UserInfo = () => {
             </Typography>
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6} md={6}>
-                <ThemeProvider theme={theme}>
-                  <Typography
-                    variant='h7'
-                    color='primary'
-                    gutterBottom
-                    className={classes.typography}
-                  >
-                    Nombre del proyecto:
-                  </Typography>
-                  <Typography
-                    variant='h7'
-                    color='initial'
-                    className={classes.userInfo}
-                  >
-                    {' '}{project?.projectName}
-                  </Typography>
-                </ThemeProvider>
+                <Typography
+                  variant='h7'
+                  color='primary'
+                  gutterBottom
+                  className={classes.typography}
+                >
+                  Nombre del proyecto:
+                </Typography>
+                <Typography
+                  variant='h7'
+                  color='initial'
+                  className={classes.userInfo}
+                >
+                  {' '}{project?.projectName}
+                </Typography>
               </Grid>
 
               <Grid item xs={12} sm={6} md={6}>

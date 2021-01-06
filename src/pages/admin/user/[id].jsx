@@ -94,18 +94,16 @@ const ComponentUserInfo = () => {
             </Box>
             <Grid container spacing={2}>
               <Grid item xs={6} sm={6} md={6}>
-                <ThemeProvider theme={theme}>
-                  <Typography
-                    color='primary'
-                    gutterBottom
-                    className={classes.typography}
-                  >
-                    Nombre
-                  </Typography>
-                  <Typography color='initial' className={classes.userInfo}>
-                    {user?.userName}
-                  </Typography>
-                </ThemeProvider>
+                <Typography
+                  color='primary'
+                  gutterBottom
+                  className={classes.typography}
+                >
+                  Nombre
+                </Typography>
+                <Typography color='initial' className={classes.userInfo}>
+                  {user?.userName}
+                </Typography>
               </Grid>
 
               <Grid item xs={6} sm={6} md={6}>
