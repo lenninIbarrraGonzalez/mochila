@@ -104,7 +104,7 @@ const Organization = () => {
     const getvalueDep = getValues('departament')
     setDepartamentId(getvalueDep.id_departamento)
   }
-
+  console.log('departamentId', departamentId)
   const onSubmit = data => {
     const { nombre: departament } = data.departament
     const { value: identificationType } = data.identificationType
@@ -424,7 +424,6 @@ const Organization = () => {
                     </Typography>
                   )}
                 </Grid>
-
                 <Grid container spacing={2}>
                   <div className={classes.adminData}>
                     <div className={classes.titles}>
