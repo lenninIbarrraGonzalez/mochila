@@ -36,56 +36,19 @@ const MenuManager = () => {
           <ListItemText>Usuarios</ListItemText>
         </ListItem>
       </Link>
-      <Link href='/manager/project/new'>
-        <ListItem button>
-          <ListItemIcon>
-            <FolderOpenIcon color='primary' />
-          </ListItemIcon>
-          <ListItemText>Crear proyecto</ListItemText>
-        </ListItem>
-      </Link>
       <Link href='/manager/project'>
         <ListItem button>
           <ListItemIcon>
             <FormatListNumberedIcon color='primary' />
           </ListItemIcon>
-          <ListItemText>Listar proyecto</ListItemText>
+          <ListItemText>Proyectos</ListItemText>
         </ListItem>
       </Link>
-
-      <Link href='/manager/project/edit'>
-        <ListItem button>
-          <ListItemIcon>
-            <MenuBookIcon color='primary' />
-          </ListItemIcon>
-          <ListItemText>Modificar proyecto</ListItemText>
-        </ListItem>
-      </Link>
-      <Link href='/manager/project/enable-disable'>
-        <ListItem button>
-          <ListItemIcon>
-            <LibraryAddCheckIcon color='primary' />
-          </ListItemIcon>
-          <ListItemText>Habilitar/deshabilitar</ListItemText>
-        </ListItem>
-      </Link>
-      <ListItem button>
-        <ListItemIcon>
-          <CardMembershipIcon color='primary' />
-        </ListItemIcon>
-        <ListItemText>Generar certificado</ListItemText>
-      </ListItem>
       <ListItem button>
         <ListItemIcon>
           <WallpaperIcon color='primary' />
         </ListItemIcon>
         <ListItemText>Subir hoja membrete</ListItemText>
-      </ListItem>
-      <ListItem button>
-        <ListItemIcon>
-          <LockSharpIcon color='primary' />
-        </ListItemIcon>
-        <ListItemText>Cerrar sesión</ListItemText>
       </ListItem>
     </List>
   )
