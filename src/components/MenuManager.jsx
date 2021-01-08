@@ -9,13 +9,8 @@ import {
 import HomeIcon from '@material-ui/icons/Home'
 
 import PeopleSharpIcon from '@material-ui/icons/PeopleSharp'
-import FolderOpenIcon from '@material-ui/icons/FolderOpen'
 import FormatListNumberedIcon from '@material-ui/icons/FormatListNumbered'
-import MenuBookIcon from '@material-ui/icons/MenuBook'
-import LibraryAddCheckIcon from '@material-ui/icons/LibraryAddCheck'
-import CardMembershipIcon from '@material-ui/icons/CardMembership'
 import WallpaperIcon from '@material-ui/icons/Wallpaper'
-import LockSharpIcon from '@material-ui/icons/LockSharp'
 
 const MenuManager = () => {
   return (
