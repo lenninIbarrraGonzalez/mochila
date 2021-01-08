@@ -93,8 +93,8 @@ const Organization = () => {
   const [labelWidth, setLabelWidth] = useState(0)
   const docTypes = IDENTIFICATION_TYPES
 
-  const labelWidthDept = labelWidth - 38
-  const labelWidthTown = labelWidth - 70
+  const labelWidthDept = labelWidth + 50
+  const labelWidthTown = labelWidth + 70
   const isLoading = useSelector(state => state.organizations.isLoading)
 
   const departments = DEPARTMENTS
@@ -126,7 +126,7 @@ const Organization = () => {
       city,
       community
     }))
-    router.push('/organizations')
+    router.push('/admin')
   }
 
   if (isLoading) {
@@ -225,7 +225,7 @@ const Organization = () => {
                     </InputLabel>
                     <Controller
                       as={
-                        <Select labelWidth={labelWidth}>
+                        <Select shrink='true' labelWidth={labelWidthTown}>
                           {docTypes.map((doc, index) => {
                             return (
                               <MenuItem key={index} value={doc}>
@@ -377,7 +377,7 @@ const Organization = () => {
                     </InputLabel>
                     <Controller
                       as={
-                        <Select labelWidth={labelWidthTown}>
+                        <Select shrink='true' labelWidth={labelWidthDept}>
                           {cities
                             .filter(
                               (city) =>
@@ -424,7 +424,7 @@ const Organization = () => {
                     </Typography>
                   )}
                 </Grid>
-                <Grid container spacing={2}>
+                {/* <Grid container spacing={2}>
                   <div className={classes.adminData}>
                     <div className={classes.titles}>
                       <Typography
@@ -566,7 +566,7 @@ const Organization = () => {
                       {errors.emailUser.message}
                     </Typography>
                   )}
-                </Grid>
+                </Grid> */}
               </Grid>
               <div className={classes.button}>
                 <Button
