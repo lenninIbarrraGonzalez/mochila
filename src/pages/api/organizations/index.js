@@ -1,6 +1,5 @@
 import { handleDefault } from 'lib/apiUtils'
 import * as organizationModel from 'models/organization'
-import * as userModel from 'models/user'
 
 const ALLOWED_METHODS = ['GET', 'POST']
 
