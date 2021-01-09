@@ -75,6 +75,7 @@ const User = () => {
   const rolesTypes = ROLES_TYPES
   const isLoading = useSelector(state => state.users.isLoading)
   const user = useSelector(state => state.users.current)
+  const organizations = useSelector(state => state.organizations.data)
   const labelWidthTypeProject = labelWidth + 120
   const dispatch = useDispatch()
 
@@ -303,7 +304,42 @@ const User = () => {
                     )}
                   </FormControl>
                 </Grid>
-
+                <Grid item xs={12} sm={6} md={6}>
+                  <FormControl
+                    className={classes.formControl}
+                    variant='outlined'
+                  >
+                    <InputLabel ref={inputLabel} id='userOrganization'>
+                      Organización
+                    </InputLabel>
+                    <Controller
+                      as={
+                        <Select labelWidth={labelWidth}>
+                          {organizations.map((role, index) => {
+                            return (
+                              <MenuItem key={index} value={role.name}>
+                                {role.name}
+                              </MenuItem>
+                            )
+                          })}
+                        </Select>
+                      }
+                      id='userOrganization'
+                      name='userOrganization'
+                      variant='outlined'
+                      control={control}
+                      rules={{ required: true }}
+                      className={classes.selectInput}
+                      defaultValue={user?.userOrganization}
+                    />
+                    {errors.userOrganization && (
+                      <Typography>
+                        <InfoIcon color='error' fontSize='small' />
+                        Campo obligatorio
+                      </Typography>
+                    )}
+                  </FormControl>
+                </Grid>
                 <Grid item xs={12} sm={6} md={6} />
               </Grid>
               <Button
