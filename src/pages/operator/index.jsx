@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import Link from 'next/link'
 import Layout from 'components/Layout'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProjects } from 'dux/projectsSlice'
