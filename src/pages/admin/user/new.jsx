@@ -26,9 +26,6 @@ import Skeleton from '@material-ui/lab/Skeleton'
 export { getServerSideProps } from 'lib/ssr'
 
 const useStyles = makeStyles((theme) => ({
-  root: {
-    flexGrow: 1
-  },
   card: {
     padding: theme.spacing(2),
     textAlign: 'initial'
@@ -85,8 +82,11 @@ const User = () => {
     const {
       userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol, userOrganization
     } = data
-    dispatch(createUser({ userName, userIdentification, userIdentificationType, userPhone, userEmail, userRol, userStatus, userOrganization }))
-    router.push('/manager')
+    dispatch(createUser({ userName, userIdentification, userIdentificationType,
+    userPhone, userEmail, userRol, userStatus, userOrganization })).then(() => {
+      router.push('/manager')
+    })
+    
   }
 
   useEffect(() => {
@@ -116,7 +116,6 @@ const User = () => {
     <Layout pageTitle='Nuevo usuario'>
       <Container className={classes.container}>
         <CssBaseline />
-        <div className={classes.root}>
           <Box className={classes.box}>
             <Typography
               variant='h4'
@@ -162,7 +161,7 @@ const User = () => {
                         <Select shrink='true' labelWidth={labelWidthTypeProject}>
                           {docTypes.map((doc, index) => {
                             return (
-                              <MenuItem key={index} value={doc.value}>
+                              <MenuItem key={index} value={doc.key}>
                                 {doc.value}
                               </MenuItem>
                             )
@@ -356,7 +355,6 @@ const User = () => {
               </Button>
             </Card>
           </form>
-        </div>
       </Container>
     </Layout>
   )

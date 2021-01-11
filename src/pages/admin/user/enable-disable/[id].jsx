@@ -15,21 +15,16 @@ import {
   makeStyles
 } from '@material-ui/core/styles'
 import Skeleton from '@material-ui/lab/Skeleton'
+import { getIdentificationTypeById } from 'lib/helpers'
 export { getServerSideProps } from 'lib/ssr'
 
 const useStyles = makeStyles((theme) => ({
-  root: {
-    flexGrow: 1
-  },
   card: {
     textAlign: 'initial',
     padding: theme.spacing(3)
   },
   typography: {
     marginBottom: theme.spacing(2)
-  },
-  userInfo: {
-    color: '#818181'
   },
   box: {
     marginBottom: theme.spacing(5),
@@ -77,8 +72,9 @@ const DisableEnableUser = () => {
         id,
         data
       })
-    )
-    router.push('/admin')
+    ).then(() => {
+      router.push('/admin')
+    })
   }
 
   if (isLoading) {
@@ -99,7 +95,6 @@ const DisableEnableUser = () => {
   return (
     <Layout pageTitle='habilitar - deshabilitar usuario'>
       <Container className={classes.container}>
-        <div className={classes.root}>
           <Card raised className={classes.card}>
             <Box className={classes.box}>
               <Typography
@@ -120,7 +115,7 @@ const DisableEnableUser = () => {
                 >
                   Nombre
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
+                <Typography color='initial'>
                   {user?.userName}
                 </Typography>
               </Grid>
@@ -133,7 +128,7 @@ const DisableEnableUser = () => {
                 >
                   Organización
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
+                <Typography color='initial'>
                   organización
                 </Typography>
               </Grid>
@@ -146,8 +141,8 @@ const DisableEnableUser = () => {
                 >
                   Tipo de Documento
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
-                  {user?.userIdentificationType}
+                <Typography color='initial'>
+                {getIdentificationTypeById(user?.userIdentificationType)?.value}
                 </Typography>
               </Grid>
 
@@ -159,7 +154,7 @@ const DisableEnableUser = () => {
                 >
                   Número
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
+                <Typography color='initial'>
                   {user?.userIdentification}
                 </Typography>
               </Grid>
@@ -172,7 +167,7 @@ const DisableEnableUser = () => {
                 >
                   Correo Electrónico
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
+                <Typography color='initial'>
                   {user?.userEmail}
                 </Typography>
               </Grid>
@@ -185,7 +180,7 @@ const DisableEnableUser = () => {
                 >
                   Celular
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
+                <Typography color='initial'>
                   {user?.userPhone}
                 </Typography>
               </Grid>
@@ -198,7 +193,7 @@ const DisableEnableUser = () => {
                 >
                   Estado
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
+                <Typography color='initial'>
                   {user?.userStatus === true ? 'Activo' : 'Inactivo'}
                 </Typography>
               </Grid>
@@ -211,7 +206,7 @@ const DisableEnableUser = () => {
                 >
                   Rol
                 </Typography>
-                <Typography color='initial' className={classes.userInfo}>
+                <Typography color='initial'>
                   {user?.userRol}
                 </Typography>
               </Grid>
@@ -228,7 +223,6 @@ const DisableEnableUser = () => {
               </Button>
             </div>
           </Card>
-        </div>
       </Container>
     </Layout>
   )

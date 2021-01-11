@@ -94,10 +94,9 @@ const Organization = () => {
 
   const onSubmit = data => {
     const { nombre: departament } = data.departament
-    const { key: identificationType } = data.identificationType
-
+    
     const {
-      name, identificationNumber, legalRepresentative, identification, phone, email,
+      name, identificationNumber,identificationType, legalRepresentative, identification, phone, email,
       city, community
     } = data
 
@@ -216,7 +215,7 @@ const Organization = () => {
                         <Select shrink='true' labelWidth={labelWidthTown}>
                           {docTypes.map((doc, index) => {
                             return (
-                              <MenuItem key={index} value={doc}>
+                              <MenuItem key={index} value={doc.key}>
                                 {doc.value}
                               </MenuItem>
                             )

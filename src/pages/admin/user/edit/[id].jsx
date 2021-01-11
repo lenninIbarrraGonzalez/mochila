@@ -5,6 +5,7 @@ import Layout from 'components/Layout'
 import { IDENTIFICATION_TYPES, ROLES_TYPES } from 'lib/constans'
 import { useForm, Controller } from 'react-hook-form'
 import { fetchUserById, updateUser } from 'dux/usersSlice'
+import { getIdentificationTypeById } from 'lib/helpers'
 import { fetchOrganizations } from 'dux/organizationsSlice'
 import {
   Grid,
@@ -26,9 +27,6 @@ import Skeleton from '@material-ui/lab/Skeleton'
 export { getServerSideProps } from 'lib/ssr'
 
 const useStyles = makeStyles((theme) => ({
-  root: {
-    flexGrow: 1
-  },
   card: {
     padding: theme.spacing(2),
     textAlign: 'initial'
@@ -82,8 +80,9 @@ const User = () => {
   const dispatch = useDispatch()
 
   const onSubmit = (data) => {
-    dispatch(updateUser({ id, data }))
-    router.push('/admin')
+    dispatch(updateUser({ id, data })).then(() => {
+      router.push('/admin')
+    })
   }
 
   useEffect(() => {
@@ -117,7 +116,6 @@ const User = () => {
     <Layout pageTitle='Nuevo usuario'>
       <Container className={classes.container}>
         <CssBaseline />
-        <div className={classes.root}>
           <Box className={classes.box}>
             <Typography
               variant='h4'
@@ -164,7 +162,7 @@ const User = () => {
                         <Select shrink='true' labelWidth={labelWidthTypeProject}>
                           {docTypes.map((doc, index) => {
                             return (
-                              <MenuItem key={index} value={doc.value}>
+                              <MenuItem key={index} value={doc.key}>
                                 {doc.value}
                               </MenuItem>
                             )
@@ -177,7 +175,7 @@ const User = () => {
                       control={control}
                       rules={{ required: true }}
                       className={classes.selectInput}
-                      defaultValue={user?.userIdentificationType}
+                      defaultValue={getIdentificationTypeById(user?.userIdentificationType)?.key}
                     />
                     {errors.userIdentificationType && (
                       <Typography variant='caption' color='error'>
@@ -359,7 +357,6 @@ const User = () => {
               </Button>
             </Card>
           </form>
-        </div>
       </Container>
     </Layout>
   )

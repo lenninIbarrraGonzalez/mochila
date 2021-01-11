@@ -11,6 +11,7 @@ import {
 } from '@material-ui/core/styles'
 import Layout from '@components/Layout'
 import Skeleton from '@material-ui/lab/Skeleton'
+import { getIdentificationTypeById } from 'lib/helpers'
 export { getServerSideProps } from 'lib/ssr'
 
 const useStyles = makeStyles((theme) => ({
@@ -128,7 +129,7 @@ const ComponentUserInfo = () => {
                 Tipo de Documento
               </Typography>
               <Typography color='initial'>
-                {user?.userIdentificationType}
+                {getIdentificationTypeById(user?.userIdentificationType)?.value}
               </Typography>
             </Grid>
 
