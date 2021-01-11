@@ -147,7 +147,6 @@ const ComponentListOrganizations = () => {
     dispatch(fetchOrganizations())
   }, [dispatch])
 
-  console.log('organization', organizations)
   const classes = useStyles()
   const [order, setOrder] = useState('asc')
   const [orderBy, setOrderBy] = useState('calories')
