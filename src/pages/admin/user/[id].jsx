@@ -11,7 +11,7 @@ import {
 } from '@material-ui/core/styles'
 import Layout from '@components/Layout'
 import Skeleton from '@material-ui/lab/Skeleton'
-import { getIdentificationTypeById } from 'lib/helpers'
+import { getIdentificationTypeById, getRolesTypeById } from 'lib/helpers'
 export { getServerSideProps } from 'lib/ssr'
 
 const useStyles = makeStyles((theme) => ({
@@ -55,6 +55,7 @@ const ComponentUserInfo = () => {
   useEffect(() => {
     dispatch(fetchUserById(id))
   }, [dispatch, id])
+
   if (isLoading) {
     return (
       <div className={classes.skeleton}>
@@ -70,6 +71,7 @@ const ComponentUserInfo = () => {
       </div>
     )
   }
+
   return (
     <Layout pageTitle='información del usuario'>
       <Container className={classes.container}>
@@ -194,7 +196,7 @@ const ComponentUserInfo = () => {
                 Rol
               </Typography>
               <Typography color='initial'>
-                {user?.userRol}
+              {getRolesTypeById(user?.userRol)?.value}
               </Typography>
             </Grid>
           </Grid>

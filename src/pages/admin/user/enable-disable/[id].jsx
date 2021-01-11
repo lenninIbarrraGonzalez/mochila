@@ -15,7 +15,7 @@ import {
   makeStyles
 } from '@material-ui/core/styles'
 import Skeleton from '@material-ui/lab/Skeleton'
-import { getIdentificationTypeById } from 'lib/helpers'
+import { getIdentificationTypeById, getRolesTypeById } from 'lib/helpers'
 export { getServerSideProps } from 'lib/ssr'
 
 const useStyles = makeStyles((theme) => ({
@@ -207,7 +207,7 @@ const DisableEnableUser = () => {
                   Rol
                 </Typography>
                 <Typography color='initial'>
-                  {user?.userRol}
+                {getRolesTypeById(user?.userRol)?.value}
                 </Typography>
               </Grid>
             </Grid>

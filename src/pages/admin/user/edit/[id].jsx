@@ -5,7 +5,7 @@ import Layout from 'components/Layout'
 import { IDENTIFICATION_TYPES, ROLES_TYPES } from 'lib/constans'
 import { useForm, Controller } from 'react-hook-form'
 import { fetchUserById, updateUser } from 'dux/usersSlice'
-import { getIdentificationTypeById } from 'lib/helpers'
+import { getIdentificationTypeById, getRolesTypeById  } from 'lib/helpers'
 import { fetchOrganizations } from 'dux/organizationsSlice'
 import {
   Grid,
@@ -285,7 +285,7 @@ const User = () => {
                           {rolesTypes.filter((role) => role.key !== 'admin')
                             .map((role, index) => {
                               return (
-                                <MenuItem key={index} value={role.value}>
+                                <MenuItem key={index} value={role.key}>
                                   {role.value}
                                 </MenuItem>
                               )
@@ -298,7 +298,7 @@ const User = () => {
                       control={control}
                       rules={{ required: true }}
                       className={classes.selectInput}
-                      defaultValue={user?.userRol}
+                      defaultValue={getRolesTypeById(user?.userRol)?.key}
                     />
                     {errors.userRol && (
                       <Typography>
