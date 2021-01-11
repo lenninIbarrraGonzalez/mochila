@@ -94,7 +94,7 @@ const Organization = () => {
 
   const onSubmit = data => {
     const { nombre: departament } = data.departament
-    const {name, identificationNumber, identificationType, legalRepresentative, identification, phone, email, city, community} = data
+    const { name, identificationNumber, identificationType, legalRepresentative, identification, phone, email, city, community } = data
     dispatch(createOrganization({
       name,
       identificationNumber,

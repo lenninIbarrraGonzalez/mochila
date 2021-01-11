@@ -5,7 +5,7 @@ import Layout from 'components/Layout'
 import { IDENTIFICATION_TYPES, ROLES_TYPES } from 'lib/constans'
 import { useForm, Controller } from 'react-hook-form'
 import { fetchUserById, updateUser } from 'dux/usersSlice'
-import { getIdentificationTypeById, getRolesTypeById  } from 'lib/helpers'
+import { getIdentificationTypeById, getRolesTypeById } from 'lib/helpers'
 import { fetchOrganizations } from 'dux/organizationsSlice'
 import {
   Grid,
@@ -51,7 +51,8 @@ const useStyles = makeStyles((theme) => ({
   tipography: {
     [theme.breakpoints.down('sm')]: {
       fontSize: '2em'
-    }},
+    }
+  },
   box: {
     marginBottom: theme.spacing(2)
   },
@@ -97,48 +98,48 @@ const User = () => {
   }, [])
 
   if (isLoading) {
-  return (
-    <div className={classes.skeleton}>
-      <Skeleton animation={false} width={350} height={30} />
-      <Skeleton animation='pulse' width={350} height={30} />
-      <Skeleton animation='pulse' width={350} height={30} />
-      <Skeleton animation='pulse' width={350} height={30} />
-      <Skeleton animation='pulse' width={350} height={30} />
-      <Skeleton animation='wave' width={350} height={30} />
-      <Skeleton animation='wave' width={350} height={30} />
-      <Skeleton animation='wave' width={350} height={30} />
-      <Skeleton animation='wave' variant='rect' width={350} height={200} />
-    </div>
-  )
+    return (
+      <div className={classes.skeleton}>
+        <Skeleton animation={false} width={350} height={30} />
+        <Skeleton animation='pulse' width={350} height={30} />
+        <Skeleton animation='pulse' width={350} height={30} />
+        <Skeleton animation='pulse' width={350} height={30} />
+        <Skeleton animation='pulse' width={350} height={30} />
+        <Skeleton animation='wave' width={350} height={30} />
+        <Skeleton animation='wave' width={350} height={30} />
+        <Skeleton animation='wave' width={350} height={30} />
+        <Skeleton animation='wave' variant='rect' width={350} height={200} />
+      </div>
+    )
   }
   return (
     <Layout pageTitle='Nuevo usuario'>
       <Container className={classes.container}>
         <CssBaseline />
-          <Box className={classes.box}>
+        <Box className={classes.box}>
           <Typography
             variant='h4'
             color='primary'
             gutterBottom
             className={classes.tipography}
           >
-              Modificar usuario
-            </Typography>
-          </Box>
+            Modificar usuario
+          </Typography>
+        </Box>
 
-          <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
+        <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
           <Card raised className={classes.card}>
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6} md={6}>
                 <TextField
-                className={classes.TextField}
-                id='userName'
-                name='userName'
-                defaultValue={user?.userName}
-                label='Nombres y apellidos'
-                variant='outlined'
-                inputRef={register({ required: true })}
-                fullWidth
+                  className={classes.TextField}
+                  id='userName'
+                  name='userName'
+                  defaultValue={user?.userName}
+                  label='Nombres y apellidos'
+                  variant='outlined'
+                  inputRef={register({ required: true })}
+                  fullWidth
                 />
                 {errors.userName && (
                   <Typography>
@@ -146,215 +147,215 @@ const User = () => {
                     Campo obligatorio
                   </Typography>
                 )}
-            </Grid>
+              </Grid>
 
-            <Grid item xs={12} sm={6} md={6}>
-              <FormControl
-                className={classes.formControl}
-                variant='outlined'
-              >
-                <InputLabel ref={inputLabel} id='userIdentificationType'>
-                  Tipo de documento
-                </InputLabel>
-                <Controller
-                  as={
-                    <Select shrink='true' labelWidth={labelWidthTypeProject}>
-                      {docTypes.map((doc, index) => {
-                        return (
-                          <MenuItem key={index} value={doc.key}>
-                            {doc.value}
-                          </MenuItem>
-                        )
-                      })}
-                    </Select>
-                  }
-                  id='userIdentificationType'
-                  name='userIdentificationType'
+              <Grid item xs={12} sm={6} md={6}>
+                <FormControl
+                  className={classes.formControl}
                   variant='outlined'
-                  control={control}
-                  rules={{ required: true }}
-                  className={classes.selectInput}
-                  defaultValue={getIdentificationTypeById(user?.userIdentificationType)?.key}
+                >
+                  <InputLabel ref={inputLabel} id='userIdentificationType'>
+                    Tipo de documento
+                  </InputLabel>
+                  <Controller
+                    as={
+                      <Select shrink='true' labelWidth={labelWidthTypeProject}>
+                        {docTypes.map((doc, index) => {
+                          return (
+                            <MenuItem key={index} value={doc.key}>
+                              {doc.value}
+                            </MenuItem>
+                          )
+                        })}
+                      </Select>
+                    }
+                    id='userIdentificationType'
+                    name='userIdentificationType'
+                    variant='outlined'
+                    control={control}
+                    rules={{ required: true }}
+                    className={classes.selectInput}
+                    defaultValue={getIdentificationTypeById(user?.userIdentificationType)?.key}
+                  />
+                  {errors.userIdentificationType && (
+                    <Typography variant='caption' color='error'>
+                      <InfoIcon color='error' fontSize='small' />
+                      Campo obligatorio
+                    </Typography>
+                  )}
+                </FormControl>
+              </Grid>
+
+              <Grid item xs={12} sm={6} md={6}>
+                <TextField
+                  className={classes.TextField}
+                  id='userIdentification'
+                  name='userIdentification'
+                  defaultValue={user?.userIdentification}
+                  label='Número de documento'
+                  variant='outlined'
+                  inputRef={register({ required: true })}
+                  fullWidth
                 />
-                {errors.userIdentificationType && (
-                  <Typography variant='caption' color='error'>
+                {errors.userIdentification && (
+                  <Typography>
                     <InfoIcon color='error' fontSize='small' />
                     Campo obligatorio
                   </Typography>
                 )}
-              </FormControl>
-            </Grid>
-
-            <Grid item xs={12} sm={6} md={6}>
-              <TextField
-                className={classes.TextField}
-                id='userIdentification'
-                name='userIdentification'
-                defaultValue={user?.userIdentification}
-                label='Número de documento'
-                variant='outlined'
-                inputRef={register({ required: true })}
-                fullWidth
-              />
-              {errors.userIdentification && (
-                <Typography>
-                  <InfoIcon color='error' fontSize='small' />
-                  Campo obligatorio
-                </Typography>
-              )}
-            </Grid>
-            <Grid item xs={12} sm={6} md={6}>
-              <TextField
-                name='userEmail'
-                className={classes.TextField}
-                id='userEmail'
-                defaultValue={user?.userEmail}
-                label='Correo Electrónico'
-                variant='outlined'
-                fullWidth
-                inputRef={register({
-                  required: 'Campo obligatorio',
-                  pattern: {
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                    message: 'Formato de correo inválido'
-                  }
-                })}
-              />
-              {errors.userEmail && (
-                <Typography
-                  variant='caption'
-                  color='error'
-                  className={classes.errorField}
-                >
-                  <InfoIcon
-                    color='error'
-                    fontSize='small'
-                    className={classes.errorIcon}
-                  />
-                  {errors.userEmail.message}
-                </Typography>
-              )}
-              {errors.userEmail === ' ' && (
-                <Typography
-                  variant='caption'
-                  color='error'
-                  className={classes.errorField}
-                >
-                <InfoIcon
-                  color='error'
-                  fontSize='small'
-                  className={classes.errorIcon}
+              </Grid>
+              <Grid item xs={12} sm={6} md={6}>
+                <TextField
+                  name='userEmail'
+                  className={classes.TextField}
+                  id='userEmail'
+                  defaultValue={user?.userEmail}
+                  label='Correo Electrónico'
+                  variant='outlined'
+                  fullWidth
+                  inputRef={register({
+                    required: 'Campo obligatorio',
+                    pattern: {
+                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                      message: 'Formato de correo inválido'
+                    }
+                  })}
                 />
-                {errors.userEmail.message}
-                </Typography>
-                  )}
-                </Grid>
+                {errors.userEmail && (
+                  <Typography
+                    variant='caption'
+                    color='error'
+                    className={classes.errorField}
+                  >
+                    <InfoIcon
+                      color='error'
+                      fontSize='small'
+                      className={classes.errorIcon}
+                    />
+                    {errors.userEmail.message}
+                  </Typography>
+                )}
+                {errors.userEmail === ' ' && (
+                  <Typography
+                    variant='caption'
+                    color='error'
+                    className={classes.errorField}
+                  >
+                    <InfoIcon
+                      color='error'
+                      fontSize='small'
+                      className={classes.errorIcon}
+                    />
+                    {errors.userEmail.message}
+                  </Typography>
+                )}
+              </Grid>
 
-                <Grid item xs={12} sm={6} md={6}>
-                  <TextField
-                    className={classes.TextField}
-                    id='userPhone'
-                    name='userPhone'
-                    label='Telefono'
-                    defaultValue={user?.userPhone}
+              <Grid item xs={12} sm={6} md={6}>
+                <TextField
+                  className={classes.TextField}
+                  id='userPhone'
+                  name='userPhone'
+                  label='Telefono'
+                  defaultValue={user?.userPhone}
+                  variant='outlined'
+                  inputRef={register({ required: true })}
+                  fullWidth
+                />
+                {errors.userPhone && (
+                  <Typography>
+                    <InfoIcon color='error' fontSize='small' />
+                    Campo obligatorio
+                  </Typography>
+                )}
+              </Grid>
+
+              <Grid item xs={12} sm={6} md={6}>
+                <FormControl
+                  className={classes.formControl}
+                  variant='outlined'
+                >
+                  <InputLabel ref={inputLabel} id='userRol'>
+                    Rol
+                  </InputLabel>
+                  <Controller
+                    as={
+                      <Select labelWidth={labelWidth}>
+                        {rolesTypes.filter((role) => role.key !== 'admin')
+                          .map((role, index) => {
+                            return (
+                              <MenuItem key={index} value={role.key}>
+                                {role.value}
+                              </MenuItem>
+                            )
+                          })}
+                      </Select>
+                    }
+                    id='userRol'
+                    name='userRol'
                     variant='outlined'
-                    inputRef={register({ required: true })}
-                    fullWidth
+                    control={control}
+                    rules={{ required: true }}
+                    className={classes.selectInput}
+                    defaultValue={getRolesTypeById(user?.userRol)?.key}
                   />
-                  {errors.userPhone && (
+                  {errors.userRol && (
                     <Typography>
                       <InfoIcon color='error' fontSize='small' />
                       Campo obligatorio
                     </Typography>
                   )}
-                </Grid>
-
-                <Grid item xs={12} sm={6} md={6}>
-                  <FormControl
-                    className={classes.formControl}
-                    variant='outlined'
-                  >
-                    <InputLabel ref={inputLabel} id='userRol'>
-                      Rol
-                    </InputLabel>
-                    <Controller
-                      as={
-                        <Select labelWidth={labelWidth}>
-                          {rolesTypes.filter((role) => role.key !== 'admin')
-                            .map((role, index) => {
-                              return (
-                                <MenuItem key={index} value={role.key}>
-                                  {role.value}
-                                </MenuItem>
-                              )
-                            })}
-                        </Select>
-                      }
-                      id='userRol'
-                      name='userRol'
-                      variant='outlined'
-                      control={control}
-                      rules={{ required: true }}
-                      className={classes.selectInput}
-                      defaultValue={getRolesTypeById(user?.userRol)?.key}
-                    />
-                    {errors.userRol && (
-                      <Typography>
-                        <InfoIcon color='error' fontSize='small' />
-                        Campo obligatorio
-                      </Typography>
-                    )}
-                  </FormControl>
-                </Grid>
-                <Grid item xs={12} sm={6} md={6}>
-                  <FormControl
-                    className={classes.formControl}
-                    variant='outlined'
-                  >
-                    <InputLabel ref={inputLabel} id='userOrganization'>
-                      Organización
-                    </InputLabel>
-                    <Controller
-                      as={
-                        <Select labelWidth={labelWidth}>
-                          {organizations.map((role, index) => {
-                            return (
-                              <MenuItem key={index} value={role.name}>
-                                {role.name}
-                              </MenuItem>
-                            )
-                          })}
-                        </Select>
-                      }
-                      id='userOrganization'
-                      name='userOrganization'
-                      variant='outlined'
-                      control={control}
-                      rules={{ required: true }}
-                      className={classes.selectInput}
-                      defaultValue={user?.userOrganization}
-                    />
-                    {errors.userOrganization && (
-                      <Typography>
-                        <InfoIcon color='error' fontSize='small' />
-                        Campo obligatorio
-                      </Typography>
-                    )}
-                  </FormControl>
-                </Grid>
-                <Grid item xs={12} sm={6} md={6} />
+                </FormControl>
               </Grid>
-              <Button
-                variant='contained'
-                color='primary'
-                fullWidth
-                type='submit'
-                className={classes.btnSubmit}
-              >
-                Guardar
-              </Button>
-            </Card>
-          </form>
+              <Grid item xs={12} sm={6} md={6}>
+                <FormControl
+                  className={classes.formControl}
+                  variant='outlined'
+                >
+                  <InputLabel ref={inputLabel} id='userOrganization'>
+                    Organización
+                  </InputLabel>
+                  <Controller
+                    as={
+                      <Select labelWidth={labelWidth}>
+                        {organizations.map((role, index) => {
+                          return (
+                            <MenuItem key={index} value={role.name}>
+                              {role.name}
+                            </MenuItem>
+                          )
+                        })}
+                      </Select>
+                    }
+                    id='userOrganization'
+                    name='userOrganization'
+                    variant='outlined'
+                    control={control}
+                    rules={{ required: true }}
+                    className={classes.selectInput}
+                    defaultValue={user?.userOrganization}
+                  />
+                  {errors.userOrganization && (
+                    <Typography>
+                      <InfoIcon color='error' fontSize='small' />
+                      Campo obligatorio
+                    </Typography>
+                  )}
+                </FormControl>
+              </Grid>
+              <Grid item xs={12} sm={6} md={6} />
+            </Grid>
+            <Button
+              variant='contained'
+              color='primary'
+              fullWidth
+              type='submit'
+              className={classes.btnSubmit}
+            >
+              Guardar
+            </Button>
+          </Card>
+        </form>
       </Container>
     </Layout>
   )
