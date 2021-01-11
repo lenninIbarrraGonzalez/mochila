@@ -46,9 +46,6 @@ const useStyles = makeStyles((theme) => ({
   box: {
     marginBottom: theme.spacing(2)
   },
-  textField: {
-    marginTop: theme.spacing(1)
-  },
   formControl: {
     minWidth: '100%',
     marginTop: theme.spacing(1)
@@ -65,9 +62,6 @@ const useStyles = makeStyles((theme) => ({
   },
   selectInput: {
     minWidth: 100
-  },
-  downloadFile: {
-    cursor: 'pointer'
   },
   input: {
     display: 'none'

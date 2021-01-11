@@ -254,7 +254,9 @@ const ListUsers = () => {
                           <Link
                             href={`/manager/user/${row._id}`}
                           >
-                            <SearchIcon />
+                            <Button>
+                              <SearchIcon />
+                            </Button>
                           </Link>
                         </TableCell>
                         <TableCell align='left'>

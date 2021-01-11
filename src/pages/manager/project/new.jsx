@@ -60,15 +60,6 @@ const useStyles = makeStyles((theme) => ({
     marginTop: theme.spacing(2),
     marginLeft: theme.spacing(1)
   },
-  adminData: {
-    display: 'flex',
-    flexGrow: 1
-  },
-  adminButton: {
-    flexGrow: 1,
-    marginTop: theme.spacing(1),
-    padding: theme.spacing(1)
-  },
   TextField: {
     marginTop: theme.spacing(1)
   },
@@ -83,10 +74,6 @@ const useStyles = makeStyles((theme) => ({
   },
   box: {
     marginBottom: theme.spacing(2)
-  },
-  checkWrapper: {
-    width: '100%',
-    margin: theme.spacing(2)
   },
   tableContainer: {
     marginTop: theme.spacing(2)
