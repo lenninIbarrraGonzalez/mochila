@@ -96,12 +96,12 @@ const Organization = () => {
     dispatch(fetchOrganizationById(id))
   }, [dispatch, id])
 
-    const onSubmit = data => {
-    const { nombre: departament } = data.departament
-    const {
-      name, identificationNumber, legalRepresentative, identification, phone, email,
-      city, community, identificationType
-    } = data
+  const onSubmit = data => {
+  const { nombre: departament } = data.departament
+  const {
+    name, identificationNumber, legalRepresentative, identification, phone, email,
+    city, community, identificationType
+  } = data
 
     data = { name, identificationNumber, legalRepresentative, identificationType, identification, phone, email, departament, city, community }
     dispatch(updateOrganization({ id, data })).then(() => {
@@ -135,7 +135,7 @@ const Organization = () => {
               Modificar organización
             </Typography>
           </Box>
-            <Card raised className={classes.card}>
+          <Card raised className={classes.card}>
               <Grid container spacing={2}>
                 <div className={classes.titles}>
                   <Typography
@@ -421,7 +421,6 @@ const Organization = () => {
                 </Button>
               </div>
             </Card>
-        
         </form>
       </Container>
     </Layout>
