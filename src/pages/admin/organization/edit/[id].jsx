@@ -21,12 +21,10 @@ import {
 import { Info as InfoIcon } from '@material-ui/icons'
 import { makeStyles } from '@material-ui/core/styles'
 import Skeleton from '@material-ui/lab/Skeleton'
+import { getIdentificationTypeById } from 'lib/helpers'
 export { getServerSideProps } from 'lib/ssr'
 
 const useStyles = makeStyles((theme) => ({
-  root: {
-    flexGrow: 1
-  },
   card: {
     padding: theme.spacing(2),
     textAlign: 'initial'
@@ -98,18 +96,17 @@ const Organization = () => {
     dispatch(fetchOrganizationById(id))
   }, [dispatch, id])
 
-  const onSubmit = data => {
+    const onSubmit = data => {
     const { nombre: departament } = data.departament
-    const { value: identificationType } = data.identificationType
-
     const {
       name, identificationNumber, legalRepresentative, identification, phone, email,
-      city, community
+      city, community, identificationType
     } = data
 
     data = { name, identificationNumber, legalRepresentative, identificationType, identification, phone, email, departament, city, community }
-    dispatch(updateOrganization({ id, data }))
-    router.push('/admin')
+    dispatch(updateOrganization({ id, data })).then(() => {
+      router.push('/admin')
+    })
   }
 
   if (isLoading) {
@@ -131,7 +128,6 @@ const Organization = () => {
 
   return (
     <Layout pageTitle={`Organización | ${organization?.name}`}>
-
       <Container className={classes.container}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <Box display='flex' justifyContent='center' className={classes.box}>
@@ -139,7 +135,6 @@ const Organization = () => {
               Modificar organización
             </Typography>
           </Box>
-          <div className={classes.root}>
             <Card raised className={classes.card}>
               <Grid container spacing={2}>
                 <div className={classes.titles}>
@@ -216,7 +211,7 @@ const Organization = () => {
                         <Select labelWidth={labelWidthTown}>
                           {docTypes.map((doc, index) => {
                             return (
-                              <MenuItem key={index} value={doc.value}>
+                              <MenuItem key={index} value={doc.key}>
                                 {doc.value}
                               </MenuItem>
                             )
@@ -225,7 +220,7 @@ const Organization = () => {
                     }
                       name='identificationType'
                       id='identificationType'
-                      defaultValue={organization?.identificationType}
+                      defaultValue={getIdentificationTypeById(organization?.identificationType)?.key}
                       variant='outlined'
                       className={classes.selectInput}
                       control={control}
@@ -426,7 +421,7 @@ const Organization = () => {
                 </Button>
               </div>
             </Card>
-          </div>
+        
         </form>
       </Container>
     </Layout>
