@@ -97,19 +97,19 @@ const User = () => {
   }, [])
 
   if (isLoading) {
-    return (
-      <div className={classes.skeleton}>
-        <Skeleton animation={false} width={350} height={30} />
-        <Skeleton animation='pulse' width={350} height={30} />
-        <Skeleton animation='pulse' width={350} height={30} />
-        <Skeleton animation='pulse' width={350} height={30} />
-        <Skeleton animation='pulse' width={350} height={30} />
-        <Skeleton animation='wave' width={350} height={30} />
-        <Skeleton animation='wave' width={350} height={30} />
-        <Skeleton animation='wave' width={350} height={30} />
-        <Skeleton animation='wave' variant='rect' width={350} height={200} />
-      </div>
-    )
+  return (
+    <div className={classes.skeleton}>
+      <Skeleton animation={false} width={350} height={30} />
+      <Skeleton animation='pulse' width={350} height={30} />
+      <Skeleton animation='pulse' width={350} height={30} />
+      <Skeleton animation='pulse' width={350} height={30} />
+      <Skeleton animation='pulse' width={350} height={30} />
+      <Skeleton animation='wave' width={350} height={30} />
+      <Skeleton animation='wave' width={350} height={30} />
+      <Skeleton animation='wave' width={350} height={30} />
+      <Skeleton animation='wave' variant='rect' width={350} height={200} />
+    </div>
+  )
   }
   return (
     <Layout pageTitle='Nuevo usuario'>
@@ -131,14 +131,14 @@ const User = () => {
             <Grid container spacing={2}>
               <Grid item xs={12} sm={6} md={6}>
                 <TextField
-                  className={classes.TextField}
-                  id='userName'
-                  name='userName'
-                  defaultValue={user?.userName}
-                  label='Nombres y apellidos'
-                  variant='outlined'
-                  inputRef={register({ required: true })}
-                  fullWidth
+                className={classes.TextField}
+                id='userName'
+                name='userName'
+                defaultValue={user?.userName}
+                label='Nombres y apellidos'
+                variant='outlined'
+                inputRef={register({ required: true })}
+                fullWidth
                 />
                 {errors.userName && (
                   <Typography>

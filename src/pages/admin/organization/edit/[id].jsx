@@ -96,18 +96,14 @@ const Organization = () => {
     dispatch(fetchOrganizationById(id))
   }, [dispatch, id])
 
-  const onSubmit = data => {
-  const { nombre: departament } = data.departament
-  const {
-    name, identificationNumber, legalRepresentative, identification, phone, email,
-    city, community, identificationType
-  } = data
-
+    const onSubmit = data => {
+    const { nombre: departament } = data.departament
+    const {name, identificationNumber, legalRepresentative, identification, phone, email, city, community, identificationType} = data
     data = { name, identificationNumber, legalRepresentative, identificationType, identification, phone, email, departament, city, community }
     dispatch(updateOrganization({ id, data })).then(() => {
-      router.push('/admin')
+    router.push('/admin')
     })
-  }
+    }
 
   if (isLoading) {
     return (
@@ -139,10 +135,10 @@ const Organization = () => {
               <Grid container spacing={2}>
                 <div className={classes.titles}>
                   <Typography
-                    color='primary'
-                    component='h1'
-                    variant='h5'
-                    gutterBottom
+                  color='primary'
+                  component='h1'
+                  variant='h5'
+                  gutterBottom
                   >
                     Datos de la Organización
                   </Typography>
@@ -412,10 +408,10 @@ const Organization = () => {
               </Grid>
               <div className={classes.button}>
                 <Button
-                  color='primary'
-                  variant='contained'
-                  fullWidth
-                  type='submit'
+                color='primary'
+                variant='contained'
+                fullWidth
+                type='submit'
                 >
                   Guardar
                 </Button>
