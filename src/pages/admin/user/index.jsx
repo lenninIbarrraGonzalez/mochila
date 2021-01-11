@@ -22,8 +22,8 @@ import {
 } from '@material-ui/core'
 import { Search as SearchIcon, Edit as EditIcon } from '@material-ui/icons'
 import HowToRegSharpIcon from '@material-ui/icons/HowToRegSharp'
-
 import Skeleton from '@material-ui/lab/Skeleton'
+export { getServerSideProps } from 'lib/ssr'
 
 function descendingComparator (a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
