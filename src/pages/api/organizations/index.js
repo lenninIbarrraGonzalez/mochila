@@ -4,14 +4,14 @@ import * as organizationModel from 'models/organization'
 
 const ALLOWED_METHODS = ['GET', 'POST']
 
-async function handleGet(req, res) {
+async function handleGet (req, res) {
   const organizations = await organizationModel.findAll()
 
   // TODO: Send the right status code according the operation result
   res.status(200).json(organizations)
 }
 
-async function handlePost(req, res) {
+async function handlePost (req, res) {
   const { body: attributes } = req
   // console.log('body', body)
   // const attributes = JSON.parse(body)
@@ -24,7 +24,7 @@ async function handlePost(req, res) {
 }
 
 // TODO: Add authorization using Auth0
-export default auth0.requireAuthentication(async function handler(req, res) {
+export default auth0.requireAuthentication(async function handler (req, res) {
   const { method } = req
 
   switch (method) {
