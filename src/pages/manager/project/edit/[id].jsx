@@ -185,7 +185,7 @@ const Project = () => {
         <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
           <Box display='flex' justifyContent='center' className={classes.box}>
             <Typography variant='h4' color='primary'>
-              Modificar un proyecto
+              Modificar un proyecto.
             </Typography>
           </Box>
 
