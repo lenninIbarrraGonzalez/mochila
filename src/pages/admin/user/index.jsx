@@ -26,7 +26,7 @@ import Skeleton from '@material-ui/lab/Skeleton'
 import { getRolesTypeById } from 'lib/helpers'
 export { getServerSideProps } from 'lib/ssr'
 
-function descendingComparator (a, b, orderBy) {
+function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
     return -1
   }
@@ -36,13 +36,13 @@ function descendingComparator (a, b, orderBy) {
   return 0
 }
 
-function getComparator (order, orderBy) {
+function getComparator(order, orderBy) {
   return order === 'desc'
     ? (a, b) => descendingComparator(a, b, orderBy)
     : (a, b) => -descendingComparator(a, b, orderBy)
 }
 
-function stableSort (array, comparator) {
+function stableSort(array, comparator) {
   const stabilizedThis = array.map((el, index) => [el, index])
   stabilizedThis.sort((a, b) => {
     const order = comparator(a[0], b[0])
@@ -62,7 +62,7 @@ const headCells = [
   { id: 'habilitar', numeric: false, label: 'Habilitar/Deshabilitar' }
 ]
 
-function EnhancedTableHead (props) {
+function EnhancedTableHead(props) {
   const { classes, order, orderBy, onRequestSort } = props
   const createSortHandler = (property) => (event) => {
     onRequestSort(event, property)
@@ -221,7 +221,7 @@ const ComponentListUsers = () => {
                 {stableSort(users, getComparator(order, orderBy))
                   .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
                   .map((row, index) => {
-                    const isItemSelected = isSelected(row._id)
+                    const isItemSelected = isSelected(row.id)
                     const labelId = `enhanced-table-checkbox-${index}`
 
                     return (
@@ -230,7 +230,7 @@ const ComponentListUsers = () => {
                         role='checkbox'
                         aria-checked={isItemSelected}
                         tabIndex={-1}
-                        key={row._id}
+                        key={row.id}
                         selected={isItemSelected}
                       >
                         <TableCell padding='checkbox' />
@@ -244,7 +244,7 @@ const ComponentListUsers = () => {
                         <TableCell align='left'>{getRolesTypeById(row.userRol)?.value}</TableCell>
                         <TableCell align='left'>
                           <Link
-                            href={`/admin/user/${row._id}`}
+                            href={`/admin/user/${row.id}`}
                           >
                             <Button>
                               <SearchIcon />
@@ -254,7 +254,7 @@ const ComponentListUsers = () => {
                         </TableCell>
                         <TableCell align='left'>
                           <Link
-                            href={`/admin/user/edit/${row._id}`}
+                            href={`/admin/user/edit/${row.id}`}
                           >
                             <Button>
                               <EditIcon />
@@ -263,7 +263,7 @@ const ComponentListUsers = () => {
                         </TableCell>
                         <TableCell align='left'>
                           <Link
-                            href={`/admin/user/enable-disable/${row._id}`}
+                            href={`/admin/user/enable-disable/${row.id}`}
                           >
                             <Button>
                               <HowToRegSharpIcon />
