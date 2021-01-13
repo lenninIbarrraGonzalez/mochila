@@ -1,3 +1,4 @@
+import { auth0 } from 'lib/auth0'
 import { handleDefault } from 'lib/apiUtils'
 import * as userModel from 'models/user'
 
@@ -12,8 +13,7 @@ async function handleGet (req, res) {
 }
 
 async function handlePost (req, res) {
-  const { query: { id }, body } = req
-  const attributes = JSON.parse(body)
+  const { query: { id }, body: attributes } = req
   await userModel.update(id, attributes)
   const user = await userModel.get(id)
 
@@ -31,7 +31,7 @@ async function handleDelete (req, res) {
 }
 
 // TODO: Add authorization using Auth0
-export default async function usersHandler (req, res) {
+export default auth0.requireAuthentication(async function usersHandler (req, res) {
   const { method } = req
 
   switch (method) {
@@ -44,4 +44,4 @@ export default async function usersHandler (req, res) {
     default:
       return handleDefault(req, res, ALLOWED_METHODS)
   }
-}
+})
