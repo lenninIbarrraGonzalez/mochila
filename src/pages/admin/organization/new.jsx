@@ -321,20 +321,20 @@ const Organization = () => {
                       as={
                         <Select shrink='true' labelWidth={labelWidthDept}>
                           {
-                          departments
-                            .filter(
-                              (departament) =>
-                                departament.id_pais === '170'
-                            ).map((dept, index) => {
-                              return (
-                                <MenuItem key={index} value={dept}>
-                                  {dept.nombre}
-                                </MenuItem>
-                              )
-                            })
+                            departments
+                              .filter(
+                                (departament) =>
+                                  departament.countryId === '170'
+                              ).map((country, index) => {
+                                return (
+                                  <MenuItem key={index} value={country}>
+                                    {country.value}
+                                  </MenuItem>
+                                )
+                              })
                           }
                         </Select>
-                    }
+                      }
                       name='departament'
                       id='departament'
                       variant='outlined'
@@ -372,7 +372,7 @@ const Organization = () => {
                               )
                             })}
                         </Select>
-                    }
+                      }
                       name='city'
                       id='city'
                       variant='outlined'
