@@ -109,7 +109,7 @@ const Organization = () => {
   const [itemLetterHead, setItemLetterHead] = useState('')
   const [itemSignature, setItemSignature] = useState()
 
-  function onDepartamentChanged () {
+  function onDepartamentChanged() {
     const getvalueDep = getValues('departament')
     setDepartamentId(getvalueDep)
   }
@@ -511,11 +511,19 @@ const Organization = () => {
                     <Typography className={classes.uploaderTitle} variant='h6' color='initial'>
                       Subir Hoja Membrete
                     </Typography>
-                    <FileUploader filePrefix='test' onChange={(file) => { setItemLetterHead(file) }} />
+                    <FileUploader
+                      filePrefix='signature'
+                      accept={IMAGE_CONTENT_TYPES}
+                      onChange={(file) => { setItemLetterHead(file) }}
+                    />
                     <Typography className={classes.uploaderTitle} variant='h6' color='initial'>
                       Subir firma del PDF (formato PNG)
                     </Typography>
-                    <FileUploader filePrefix='test' onChange={(file) => { setItemSignature(file) }} />
+                    <FileUploader
+                      filePrefix='test'
+                      accept={IMAGE_CONTENT_TYPES}
+                      onChange={(file) => { setItemSignature(file) }}
+                    />
                   </DialogContent>
                   <DialogActions>
                     <Button onClick={handleClose} color='primary'>
