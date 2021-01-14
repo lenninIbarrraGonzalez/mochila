@@ -3,7 +3,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
 import Layout from 'components/Layout'
 import { useRouter } from 'next/router'
-import { IDENTIFICATION_TYPES, DEPARTMENTS, CITIES } from 'lib/constans'
+import { IDENTIFICATION_TYPES, DEPARTMENTS, CITIES, IMAGE_CONTENT_TYPES } from 'lib/constans'
 import { fetchOrganizationById, updateOrganization } from 'dux/organizationsSlice'
 import {
   TextField,
