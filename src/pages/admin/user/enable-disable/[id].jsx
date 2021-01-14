@@ -69,8 +69,6 @@ const DisableEnableUser = () => {
       })
     ).then(() => {
       router.push('/admin')
-    })
-  }
 
   if (isLoading) {
     return (
