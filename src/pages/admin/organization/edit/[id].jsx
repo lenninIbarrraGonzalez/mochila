@@ -145,7 +145,6 @@ const Organization = () => {
   const addItem = (event) => {
     event.preventDefault()
     setAttached([
-      ...attached,
       {
         letterHead: itemLetterHead,
         attachedSignature: itemSignature
