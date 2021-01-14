@@ -109,7 +109,7 @@ const Organization = () => {
   const [itemLetterHead, setItemLetterHead] = useState('')
   const [itemSignature, setItemSignature] = useState()
 
-  function onDepartamentChanged() {
+  function onDepartamentChanged () {
     const getvalueDep = getValues('departament')
     setDepartamentId(getvalueDep)
   }
