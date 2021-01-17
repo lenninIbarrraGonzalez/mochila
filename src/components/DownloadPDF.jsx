@@ -32,7 +32,7 @@ const currentMonth = month.toLocaleString('es-ES', { month: 'long' })
 
 const year = new Date().getFullYear()
 
-function ReactPDF({ projectName, projectLocation, projectValueInNumbers, projectValueInLetters, s3 }) {
+function ReactPDF ({ projectName, projectLocation, projectValueInNumbers, projectValueInLetters, s3 }) {
   const awsURL = s3.attached[0].letterHead
   const signature = s3.attached[0].attachedSignature
   return (
