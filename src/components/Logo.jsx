@@ -23,7 +23,7 @@ const useStyles = makeStyles({
   }
 })
 
-export default function OutlinedCard() {
+export default function OutlinedCard () {
   const classes = useStyles()
   const user = useSelector(getCurrentUser)
   return (

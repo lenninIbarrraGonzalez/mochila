@@ -12,7 +12,7 @@ const loginSlice = createSlice({
   name: 'loginSlice',
   initialState,
   reducers: {
-    setCurrentUser(state, { payload: { userName, userEmail, organizationId, userRole } }) {
+    setCurrentUser (state, { payload: { userName, userEmail, organizationId, userRole } }) {
       state.userName = userName
       state.userEmail = userEmail
       state.organizationId = organizationId
