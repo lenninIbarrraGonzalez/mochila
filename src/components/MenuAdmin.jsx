@@ -38,7 +38,6 @@ const MenuAdmin = () => {
           <ListItemText>Usuarios</ListItemText>
         </ListItem>
       </Link>
-      <Divider />
     </List>
   )
 }
