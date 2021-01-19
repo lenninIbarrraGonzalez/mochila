@@ -23,6 +23,7 @@ import {
   withStyles,
   makeStyles
 } from '@material-ui/core/styles'
+import Alert from '@material-ui/lab/Alert'
 import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
 import Skeleton from '@material-ui/lab/Skeleton'
 import { getProjectTypesById, getAttachmentTypeById } from 'lib/helpers'
@@ -90,26 +91,28 @@ const UserInfo = () => {
   const isLoading = useSelector(state => state.projects.isLoading)
   const project = useSelector(state => state.projects.current)
   const attached = project?.attached
-
-  const [estado, setEstado] = useState('')
+  const [alert, setAlert] = useState(false)
+  const [buttonsend, setButtonsend] = useState(false)
 
   useEffect(() => {
     dispatch(fetchProjectById(id))
   }, [dispatch, id])
 
-  useEffect(() => {
-    setEstado(project?.projectStatus)
-  }, [project])
-
   const handleState = () => {
-    const data = !estado
+    const projectStatus = !(project?.projectStatus || false)
     dispatch(
       updateProjectStatus({
         id,
-        data
+        projectStatus
       })
     )
-    router.push('/admin')
+      .then(() => {
+        setButtonsend(true)
+        setAlert(!alert)
+      })
+      .then(() => {
+        setTimeout(function () { router.push('/manager') }, 2000)
+      })
   }
 
   if (isLoading) {
@@ -132,6 +135,7 @@ const UserInfo = () => {
     <Layout pageTitle='Editar proyecto'>
       <Container className={classes.container}>
         <CssBaseline />
+        {alert === true ? <Alert severity='success'>Proyecto modificado con éxito!</Alert> : null}
         <Box className={classes.box}>
           <Typography
             variant='h4'
@@ -149,7 +153,7 @@ const UserInfo = () => {
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6} md={6}>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='primary'
                 gutterBottom
                 className={classes.typography}
@@ -157,7 +161,7 @@ const UserInfo = () => {
                 Nombre del proyecto:
               </Typography>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='initial'
               >
                 {' '}{project?.projectName}
@@ -166,7 +170,7 @@ const UserInfo = () => {
 
             <Grid item xs={12} sm={6} md={6}>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='primary'
                 gutterBottom
                 className={classes.typography}
@@ -174,7 +178,7 @@ const UserInfo = () => {
                 Tipo de Proyecto:
               </Typography>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='initial'
               >
                 {' '}{getProjectTypesById(project?.projectType)?.value}
@@ -183,7 +187,7 @@ const UserInfo = () => {
 
             <Grid item xs={12} sm={6} md={6}>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='primary'
                 gutterBottom
                 className={classes.typography}
@@ -191,7 +195,7 @@ const UserInfo = () => {
                 Ubicación del Proyecto:
               </Typography>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='initial'
               >
                 {' '}{project?.projectLocation}
@@ -200,7 +204,7 @@ const UserInfo = () => {
 
             <Grid item xs={12} sm={6} md={6}>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='primary'
                 gutterBottom
                 className={classes.typography}
@@ -208,7 +212,7 @@ const UserInfo = () => {
                 Valor en letras del Proyecto:
               </Typography>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='initial'
               >
                 {' '}{project?.projectValueInLetters}
@@ -217,7 +221,7 @@ const UserInfo = () => {
 
             <Grid item xs={12} sm={6} md={6}>
               <Typography
-                variant='h7'
+                variant='h6'
                 color='primary'
                 gutterBottom
                 className={classes.typography}
@@ -453,9 +457,10 @@ const UserInfo = () => {
               variant='contained'
               fullWidth
               type='submit'
+              disabled={buttonsend}
               onClick={handleState}
             >
-              {estado === true ? 'Deshabilitar' : 'habilitar'}
+              {project?.projectStatus === true ? 'Deshabilitar' : 'habilitar'}
             </Button>
           </div>
         </Card>
