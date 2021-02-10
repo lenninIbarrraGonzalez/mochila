@@ -1,0 +1,14 @@
+[
+  {
+    "key": "admin",
+    "value": "Administrador Global"
+  },
+  {
+    "key": "manager",
+    "value": "Administrador Organización"
+  },
+  {
+    "key": "operator",
+    "value": "Operador"
+  }
+]

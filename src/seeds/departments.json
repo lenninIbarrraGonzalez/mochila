@@ -1,0 +1,332 @@
+[
+  {
+    "key": "1",
+    "code": "05",
+    "countryId": "170",
+    "value": "ANTIOQUIA"
+  },
+  {
+    "key": "2",
+    "code": "08",
+    "countryId": "170",
+    "value": "ATLANTICO"
+  },
+  {
+    "key": "3",
+    "code": "11",
+    "countryId": "170",
+    "value": "BOGOTA"
+  },
+  {
+    "key": "4",
+    "code": "13",
+    "countryId": "170",
+    "value": "BOLIVAR"
+  },
+  {
+    "key": "5",
+    "code": "15",
+    "countryId": "170",
+    "value": "BOYACA"
+  },
+  {
+    "key": "6",
+    "code": "17",
+    "countryId": "170",
+    "value": "CALDAS"
+  },
+  {
+    "key": "7",
+    "code": "18",
+    "countryId": "170",
+    "value": "CAQUETA"
+  },
+  {
+    "key": "8",
+    "code": "19",
+    "countryId": "170",
+    "value": "CAUCA"
+  },
+  {
+    "key": "9",
+    "code": "20",
+    "countryId": "170",
+    "value": "CESAR"
+  },
+  {
+    "key": "10",
+    "code": "23",
+    "countryId": "170",
+    "value": "CORDOBA"
+  },
+  {
+    "key": "11",
+    "code": "25",
+    "countryId": "170",
+    "value": "CUNDINAMARCA"
+  },
+  {
+    "key": "12",
+    "code": "27",
+    "countryId": "170",
+    "value": "CHOCO"
+  },
+  {
+    "key": "13",
+    "code": "41",
+    "countryId": "170",
+    "value": "HUILA"
+  },
+  {
+    "key": "14",
+    "code": "44",
+    "countryId": "170",
+    "value": "LA GUAJIRA"
+  },
+  {
+    "key": "15",
+    "code": "47",
+    "countryId": "170",
+    "value": "MAGDALENA"
+  },
+  {
+    "key": "16",
+    "code": "50",
+    "countryId": "170",
+    "value": "META"
+  },
+  {
+    "key": "17",
+    "code": "52",
+    "countryId": "170",
+    "value": "NARIÑO"
+  },
+  {
+    "key": "18",
+    "code": "54",
+    "countryId": "170",
+    "value": "NORTE DE SANTANDER"
+  },
+  {
+    "key": "19",
+    "code": "63",
+    "countryId": "170",
+    "value": "QUINDO"
+  },
+  {
+    "key": "20",
+    "code": "66",
+    "countryId": "170",
+    "value": "RISARALDA"
+  },
+  {
+    "key": "21",
+    "code": "68",
+    "countryId": "170",
+    "value": "SANTANDER"
+  },
+  {
+    "key": "22",
+    "code": "70",
+    "countryId": "170",
+    "value": "SUCRE"
+  },
+  {
+    "key": "23",
+    "code": "73",
+    "countryId": "170",
+    "value": "TOLIMA"
+  },
+  {
+    "key": "24",
+    "code": "76",
+    "countryId": "170",
+    "value": "VALLE"
+  },
+  {
+    "key": "25",
+    "code": "795",
+    "countryId": "218",
+    "value": "GALAPAGOS"
+  },
+  {
+    "key": "26",
+    "code": "796",
+    "countryId": "218",
+    "value": "AZUAY"
+  },
+  {
+    "key": "27",
+    "code": "797",
+    "countryId": "218",
+    "value": "BOLIVAR"
+  },
+  {
+    "key": "28",
+    "code": "798",
+    "countryId": "218",
+    "value": "CANAR"
+  },
+  {
+    "key": "29",
+    "code": "799",
+    "countryId": "218",
+    "value": "CARCHI"
+  },
+  {
+    "key": "30",
+    "code": "800",
+    "countryId": "218",
+    "value": "CHIMBORAZO"
+  },
+  {
+    "key": "31",
+    "code": "801",
+    "countryId": "218",
+    "value": "COTOPAXI"
+  },
+  {
+    "key": "32",
+    "code": "802",
+    "countryId": "218",
+    "value": "EL ORO"
+  },
+  {
+    "key": "33",
+    "code": "803",
+    "countryId": "218",
+    "value": "ESMERALDAS"
+  },
+  {
+    "key": "34",
+    "code": "804",
+    "countryId": "218",
+    "value": "GUAYAS"
+  },
+  {
+    "key": "35",
+    "code": "805",
+    "countryId": "218",
+    "value": "IMBABURA"
+  },
+  {
+    "key": "36",
+    "code": "806",
+    "countryId": "218",
+    "value": "LOJA"
+  },
+  {
+    "key": "37",
+    "code": "807",
+    "countryId": "218",
+    "value": "LOS RIOS"
+  },
+  {
+    "key": "38",
+    "code": "808",
+    "countryId": "218",
+    "value": "MANABI"
+  },
+  {
+    "key": "39",
+    "code": "809",
+    "countryId": "218",
+    "value": "MORONA-SANTIAGO"
+  },
+  {
+    "key": "40",
+    "code": "81",
+    "countryId": "170",
+    "value": "ARAUCA"
+  },
+  {
+    "key": "41",
+    "code": "810",
+    "countryId": "218",
+    "value": "PASTAZA"
+  },
+  {
+    "key": "42",
+    "code": "811",
+    "countryId": "218",
+    "value": "PICHINCHA"
+  },
+  {
+    "key": "43",
+    "code": "812",
+    "countryId": "218",
+    "value": "TUNGURAHUA"
+  },
+  {
+    "key": "44",
+    "code": "813",
+    "countryId": "218",
+    "value": "ZAMORA-CHINCHIPE"
+  },
+  {
+    "key": "45",
+    "code": "814",
+    "countryId": "218",
+    "value": "SUCUMBIOS"
+  },
+  {
+    "key": "46",
+    "code": "815",
+    "countryId": "218",
+    "value": "NAPO"
+  },
+  {
+    "key": "47",
+    "code": "816",
+    "countryId": "218",
+    "value": "ORELLANA"
+  },
+  {
+    "key": "48",
+    "code": "85",
+    "countryId": "170",
+    "value": "CASANARE"
+  },
+  {
+    "key": "49",
+    "code": "86",
+    "countryId": "170",
+    "value": "PUTUMAYO"
+  },
+  {
+    "key": "50",
+    "code": "88",
+    "countryId": "170",
+    "value": "SAN ANDRES"
+  },
+  {
+    "key": "51",
+    "code": "91",
+    "countryId": "170",
+    "value": "AMAZONAS"
+  },
+  {
+    "key": "52",
+    "code": "94",
+    "countryId": "170",
+    "value": "GUAINIA"
+  },
+  {
+    "key": "53",
+    "code": "95",
+    "countryId": "170",
+    "value": "GUAVIARE"
+  },
+  {
+    "key": "54",
+    "code": "97",
+    "countryId": "170",
+    "value": "VAUPES"
+  },
+  {
+    "key": "55",
+    "code": "99",
+    "countryId": "170",
+    "value": "VICHADA"
+  }
+]
